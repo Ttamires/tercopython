@@ -1,0 +1,1684 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-3 fade-in">
+    <!-- Cabeçalho com imagem e título -->
+    <div class="text-center mb-4">
+        <h1 class="display-4" style="color: #FF8C00; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Novenas</h1>
+        <p class="lead">Encontre aqui diversas novenas para fortalecer sua fé e devoção.</p>
+        <div class="btn-group mt-2" role="group">
+            <button id="darkModeToggle" class="btn btn-outline-secondary">
+                <i class="fas fa-moon"></i> Modo Escuro
+            </button>
+            <button id="fontSizeIncrease" class="btn btn-outline-secondary">
+                <i class="fas fa-text-height"></i> A+
+            </button>
+            <button id="fontSizeDecrease" class="btn btn-outline-secondary">
+                <i class="fas fa-text-height"></i> A-
+            </button>
+        </div>
+    </div>
+    <hr>
+
+    <!-- Navegação por abas para as novenas -->
+    <ul class="nav nav-tabs mb-4" id="novenasTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="bento-tab" data-bs-toggle="tab" data-bs-target="#bento" type="button" role="tab">São Bento</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="aparecida-tab" data-bs-toggle="tab" data-bs-target="#aparecida" type="button" role="tab">Nossa Senhora Aparecida</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="edwiges-tab" data-bs-toggle="tab" data-bs-target="#edwiges" type="button" role="tab">Nossa Senhora Edwiges</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="antonio-tab" data-bs-toggle="tab" data-bs-target="#antonio" type="button" role="tab">Santo Antônio</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="guia-tab" data-bs-toggle="tab" data-bs-target="#guia" type="button" role="tab">Nossa Senhora da Guia</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="jose-tab" data-bs-toggle="tab" data-bs-target="#jose" type="button" role="tab">São José</button>
+        </li>
+    </ul>
+
+    <!-- Conteúdo das abas -->
+    <div class="tab-content" id="novenasTabContent">
+        <!-- Novena de São Bento -->
+        <div class="tab-pane fade show active" id="bento" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/sao_bento.png') }}"
+                     alt="São Bento"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de São Bento</h2>
+
+            <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigation">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContent">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Novena de Nossa Senhora Aparecida -->
+        <div class="tab-pane fade" id="aparecida" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/nossa_senhora.png') }}"
+                     alt="Nossa Senhora Aparecida"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de Nossa Senhora Aparecida</h2>
+            <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigationNS">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContentNS">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+
+            </div>
+        </div>
+
+        <!-- Novena de Nossa Senhora Edwiges -->
+        <div class="tab-pane fade" id="edwiges" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/nsedwiges.png') }}"
+                     alt="Nossa Senhora Edwiges"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de Nossa Senhora Edwiges</h2>
+          <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigationNE">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContentNE">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+
+            </div>
+        </div>
+
+        <!-- Novena de Santo Antônio -->
+        <div class="tab-pane fade" id="antonio" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/santo_antonio.png') }}"
+                     alt="Santo Antônio"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de Santo Antônio</h2>
+              <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigationSA">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContentSA">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+        </div>
+
+<!-- Novena de Nossa Senhora da Guia -->
+        <div class="tab-pane fade" id="guia" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/ns_guia.png') }}"
+                     alt="Nossa Senhora da Guia"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de Nossa Senhora da Guia</h2>
+              <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigationNG">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContentNG">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+
+            </div>
+        </div>
+
+        <!-- Novena de São José -->
+        <div class="tab-pane fade" id="jose" role="tabpanel">
+            <div class="text-center mt-4 fade-in">
+                <img src="{{ url_for('static', filename='images/sao_jose.jpeg') }}"
+                     alt="São José"
+                     class="img-fluid mb-4 novena-image">
+            </div>
+
+            <h2 class="mb-4 text-center">Novena de São José</h2>
+              <!-- Navegação dos dias da novena -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Navegação dos Dias</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-center" id="daysNavigationSJ">
+                        <!-- Os botões serão gerados via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo da novena -->
+            <div id="novenaContentSJ">
+                <!-- O conteúdo será carregado via JavaScript -->
+            </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript para funcionalidades -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Dados da novena de São Bento
+        const novenaData = {
+            'bento': {
+                title: "Novena de São Bento",
+                days: [
+                    {
+                        title: "Primeiro dia",
+                        content: `
+                            <h3>Primeiro dia</h3>
+                            <hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 – Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> Seguir Jesus é comprometer-se."Ao passar pela beira do mar da Galileia,
+                            Jesus viu Simão e seu irmão André; estavam jogando a rede ao mar, pois eram pescadores. Jesus disse para eles:
+                            'Sigam-Me e Eu farei vocês se tornarem pescadores de homens'. Eles imediatamente deixaram as redes e seguiram Jesus" (Mc 1,16-18).</p>
+                            <p>4 – Reflexão:<hr>
+                            O chamado dos primeiros discípulos é um convite aberto a todos os que ouvem as palavras de Jesus.
+                            Simão e André deixam a profissão, pois, seguir Jesus implica deixar as seguranças que possam impedir o compromisso com uma
+                            ação transformadora.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr>
+                            O primeiro grau da humildade é a pronta obediência, peculiar àqueles que nada amam acima de Cristo (…).
+                            Essa mesma obediência somente será digna da aceitação de Deus e suave para os homens,
+                            se a ordem for executada sem delongas, sem hesitações, sem morosidade, sem murmuração ou qualquer palavra de resistência (…).
+                            Se o discípulo obedecer de má vontade e se murmurar, ainda que não o faça com a boca, mas só no coração,
+                            ainda que cumpra a ordem recebida, sua obra não será agradável a Deus, que vê o íntimo dos corações;
+                            e longe de obter alguma graça por tal ação, incorrerá na pena dos murmuradores se não fizer reparação e não se corrigir
+                            (cap.5, Obediência).</p>
+                            <p>7 – Oração conclusiva.</p>
+                        `
+                    },
+                    {
+                        title: "Segundo dia",
+                        content: `
+                            <h3>Segundo dia</h3>
+                            <hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 – Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> Jesus rejeita a popularidade fácil.
+                            "De madrugada, quando ainda estava escuro, Jesus se levantou e foi rezar num lugar deserto.
+                            Simão e seus companheiros foram atrás de Jesus e, quando O encontraram, disseram:
+                            'Todos estão Te procurando'. Jesus respondeu: 'Vamos para outros lugares, às aldeias da redondeza.
+                            Devo pregar também ali, pois foi para isso que Eu vim'.
+                            E Jesus andava por toda a Galileia, pregando nas sinagogas e expulsando os demônios" (Mc 1,35-39).</p>
+                            <p>4 – Reflexão:<hr>
+                            O deserto é o ponto de partida para a missão.
+                            Jesus encontra o Pai, que O envia para salvar os homens, mas encontra também a tentação:
+                            Pedro sugere que Jesus aproveite a popularidade conseguida num dia. É o primeiro diálogo com os discípulos e já se nota tensão.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr>
+                            Quando temos alguma coisa a solicitar aos homens poderosos, nós nos aproximamos com humildade e respeito.
+                            Com quanto maior razão devemos apresentar nossas súplicas com toda humildade e pureza de devoção ao Senhor Deus do Universo!
+                            Saibamos que não é pela multiplicidade de palavras que seremos atendidos, mas sim pela pureza do coração e a compunção das lágrimas.
+                            A prece deve ser, portanto, curta e pura, salvo se, porventura, venha a prolongar-se por afeto inspirado pela graça divina.
+                            Mas, em comunidade, que a oração seja curta e, dado o sinal pelo superior, levantem-se todos ao mesmo tempo
+                            (cap.20, reverência na oração).</p>
+                            <p>7 – Oração conclusiva.</p>
+                        `
+                    },
+                    {
+                        title: "Terceiro dia",
+                        content: `
+                            <h3>Terceiro dia</h3>
+                            <hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 – Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> "Um leproso chegou perto de Jesus e pediu de joelhos:
+                            'Se queres, Tu tens o poder de me purificar'. Jesus ficou cheio de ira, estendeu a mão, tocou nele e disse:
+                            'Eu quero, fique purificado'. No mesmo instante, a lepra desapareceu e o homem ficou purificado.
+                            Então, Jesus o mandou logo embora, ameaçando-o severamente: 'Não conte nada para ninguém!
+                            Vá pedir ao sacerdote para examinar você e, depois, ofereça pela sua purificação o sacrifício que Moisés ordenou,
+                            para que seja um testemunho para eles'. Mas, o homem foi embora e começou a pregar muito e a espalhar a notícia.
+                            Por isso, Jesus não podia mais entrar publicamente numa cidade; Ele ficava fora, em lugares desertos.
+                            E de toda parte as pessoas iam procurá-Lo" (Mc 1,40-45).</p>
+                            <p>4 – Reflexão:<hr>
+                            O leproso era marginalizado, devendo viver fora da cidade, longe do convívio social, por motivos higiênicos e religiosos (Lv 13,45-46).
+                            Jesus fica irado contra uma sociedade que produz a marginalização.
+                            Por isso, o homem curado deve apresentar-se para dar testemunho contra um sistema que não cura,
+                            mas só declara quem pode ou não participar da vida social. O marginalizado agora se torna testemunho vivo que anuncia Jesus,
+                            Aquele que purifica. E Jesus está fora da cidade, lugar que se torna o centro de nova relação social:
+                            o lugar dos marginalizados é o lugar onde se pode encontrar o Senhor.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr>
+                            Durma cada um em uma cama.
+                            Tenham seus leitos de acordo com a profissão do monge e segundo as ordens do abade.
+                            Se for possível, durmam todos em um mesmo lugar; porém, se o grande número não o permitir, durmam dez ou vinte juntamente,
+                            tendo com eles monges mais velhos para vigiá-los. Uma lâmpada iluminará o dormitório, sem interrupção, até o amanhecer.
+                            Os monges dormirão vestidos, cingidos com os cintos ou cordões, mas não terão faca a seu lado, para que não se firam enquanto
+                            dormem e sempre estejam prontos e, assim, dado o sinal, levantem-se sem demora,
+                            apressem-se mutuamente e antecipem-se no oficio divino, mas com toda a gravidade e modéstia.
+                            Que os irmãos mais jovens não tenham leitos juntos, mas intercalados com os dos mais velhos.
+                            Levantando-se para o ofício divino, despertem-se uns aos outros com moderação, a fim de que não tenham desculpa os sonolentos
+                            (cap.22, o sono dos monges).</p>
+                            <p>7 – Oração conclusiva.</p>
+                        `
+                    },
+                    {
+                        title: "Quarto dia",
+                        content: `<h3>Quarto dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> Jesus rejeita a hipocrisia social. “Jesus saiu de novo para a beira do mar.
+                            Toda a multidão ia ao Seu encontro e Ele a ensinava. Enquanto ia caminhando, Jesus viu Levi, o filho de Alfeu,
+                            sentado na coletoria de impostos. Então, disse-lhe: ‘Siga-Me’. Levi se levantou e O seguiu.
+                            Mais tarde, Jesus estava comendo na casa de Levi.
+                            Havia vários cobradores de impostos e pecadores na mesa com Jesus e Seus discípulos; com efeito, eram muitos os que O seguiam.
+                            Alguns doutores da lei, que eram fariseus, viram que Jesus estava comendo com pecadores e cobradores de impostos.
+                            Então, eles perguntaram aos discípulos: ‘Por que Jesus come e bebe junto com os cobradores de impostos e pecadores?’.
+                            Jesus ouviu e respondeu: “As pessoas que têm saúde não precisam de médico, mas só as que estão doentes.
+                            Eu não vim para chamar os justos e, sim, os pecadores” (Mc 2,13-17).
+                            </p>
+                            <p>4 – Reflexão:<hr>
+                            Os cobradores de impostos eram desprezados e marginalizados, porque colaboravam com a dominação romana,
+                            cobrando imposto e, em geral, aproveitando para roubar. Jesus rompe os esquemas sociais que dividem os homens em bons e maus,
+                            puros e impuros. Chamando um cobrador de impostos para ser Seu discípulo, e comendo com os pecadores,
+                            Ele mostra que Sua missão é reunir e salvar aqueles que a sociedade hipócrita rejeita como maus.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> Zele-se, com grande cuidado, para que esse vício da propriedade seja arrancado pela raiz no
+                            mosteiro. Ninguém ouse dar ou receber coisa alguma sem a autorização do abade, nem possuir algo próprio, absolutamente nada,
+                            nem livro, nem tabuinha (de escrever), nem estilete. Em uma palavra: coisa nenhuma, já que não lhes é lícito ter a seu arbítrio
+                            sequer o próprio corpo nem a própria vontade. Mas devem esperar do pai do mosteiro tudo de que necessitam.
+                            Não seja lícito a ninguém possuir o que não lhe seja dado pelo abade ou por ele permitido ter.
+                            Seja tudo comum a todos, como está escrito e, que ninguém tenha a ousadia de tornar seu qualquer objeto, nem mesmo por palavras.
+                            Se alguém se deixar levar por tão detestável vício, será advertido a primeira e segunda vez. Se não se emendar,
+                            será submetido à correção (cap.33, se os monges devem ter alguma coisa de próprio).</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    },
+                    {
+                        title: "Quinto dia",
+                        content: `<h3>Quinto dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> “Num dia de sábado, Jesus estava passando por uns campos de trigo.
+                            Os discípulos iam abrindo caminho e arrancando as espigas. Então, os fariseus perguntaram a Jesus:
+                            ‘Vê: por que os teus discípulos estão fazendo o que não é permitido em dia de sábado?’.
+                            Jesus perguntou aos fariseus: ‘Vocês nunca leram o que Davi e seus companheiros fizeram quando estavam passando necessidade e sentindo fome?
+                            Davi entrou na casa de Deus, no tempo em que Abiatar era Sumo Sacerdote, comeu dos pães oferecidos a Deus e os deu também
+                            para os seus companheiros. No entanto, só os sacerdotes podem comer desses pães'”. Jesus acrescentou:
+                            “O sábado foi feito para servir ao homem e não o homem para servir ao sábado.
+                            Portanto, o Filho do Homem é Senhor até mesmo no Sábado” (Mc 2,23-28).
+                            </p>
+                            <p>4 – Reflexão:<hr>
+                            O centro da obra de Deus é o homem e cultuar Deus é fazer o bem a ele.
+                            Não se trata de estreitar ou alargar a lei do sábado, mas de dar sentido totalmente novo a todas as estruturas e
+                            leis que regem as relações entre os homens, porque só é bom aquilo que faz o homem crescer e ter mais vida.
+                            Toda lei que oprime o homem é lei contra a própria vontade de Deus e deve ser abolida.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> Antes de tudo e acima de tudo, deve-se cuidar dos enfermos,
+                            que deverão ser servidos como se fossem o Cristo em pessoa (…). De seu lado, os doentes considerem que são servidos em honra de
+                            Deus e não entristeçam, com exigências supérfluas, os irmãos que os servem.
+                            Contudo, os doentes devem ser suportados com paciência, porque, por meio deles, adquire-se maior recompensa.
+                            O abade vigie, portanto, com todo o cuidado, para que não sofram nenhuma negligência.
+                            Haja uma cela separada para os enfermos e, para servi-los, um irmão temente a Deus, diligente e solícito.
+                            O uso dos banhos será conhecido aos doentes todas as vezes que for conveniente, mas aos que estão com saúde,
+                            principalmente aos jovens, seja raramente concedido.
+                            A alimentação de carne seja concedida aos doentes e aos que se acham debilitados,
+                            mas tão logo se restabeleçam retomarão a abstinência habitual.
+                            Tenha, pois, o abade o máximo cuidado para que os celeireiros e os enfermeiros nada negligenciem no serviço aos doentes,
+                            pois ele é o responsável por todas as faltas em que possam incorrer seus discípulos (cap.36, dos irmãos enfermos).</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    },
+                    {
+                        title: "Sexto dia",
+                        content: `<h3>Sexto dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> Nisso chegaram a mãe e os irmãos de Jesus; ficaram do lado de fora e mandaram chamá-Lo.
+                            Havia uma multidão sentada ao redor de Jesus. Então, lhe disseram: ‘Olha, tua mãe e teus irmãos estão aí fora e te procuram’.
+                            Jesus perguntou: ‘Quem é Minha mãe e Meus irmãos?” Então, Jesus olhou para as pessoas que estavam sentadas ao seu redor e disse:
+                            ‘Aqui estão Minha mãe e Meus irmãos. Quem faz a vontade de Deus, esse é Meu irmão, minha irmã e Minha mãe'” (Mc 3,31-35).
+                            </p>
+                            <p>4 – Reflexão:<hr>Enquanto a família, segundo a carne, está “fora”, a família segundo o compromisso da fé está “dentro”,
+                            ao redor de Jesus. Sua verdadeira família é formada por aqueles que realizam, na própria vida, a vontade de Deus,
+                            que consiste em continuar a missão de Jesus.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> Se bem que o homem, já por natureza, seja levado à compaixão para com essas duas idades,
+                            a velhice e a infância, também a autoridade da regra deve intervir no que lhes diz respeito.
+                            Tenha-se, pois, sempre em vista, sua fraqueza e não se mantenha, em relação a eles, o rigor da regra no que diz respeito à alimentação;
+                            Mas se use, em seu favor, condescendência misericordiosa, permitindo que antecipem as horas regulares das refeições
+                            (cap.37, dos anciãos e das crianças)..</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    },
+                    {
+                        title: "Sétimo dia",
+                        content: `<h3>Sétimo dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> O mistério da missão de Jesus “Quando se acharam a sós, os que O cercavam e os doze,
+                            perguntaram a Jesus o que significavam as parábolas. Ele disse para eles: ‘Para vocês, foi dado o mistério do Reino de Deus;
+                            para os que estão fora, tudo acontece em parábolas, para que olhem, mas não vejam; escutem, mas não compreendam;
+                            para que não se convertam e não sejam perdoados'” (Mc 4,10-12).
+                            </p>
+                            <p>4 – Reflexão:<hr>As parábolas são histórias que ajudam a ler e compreender toda a missão de Jesus.
+                            Mas é preciso “estar dentro”, isto é, seguir Jesus para perceber que o Reino de Deus está se aproximando por meio de Sua ação.
+                            Os que não seguem Jesus ficam “por fora” e nada podem compreender.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> A vida de um monge deve ser, em todo tempo, observância da Quaresma.
+                            Como, todavia, essa perfeição apenas se encontra em pequeno número, exortamos os irmãos a que conservem vida muito pura
+                            durante os dias da Quaresma e apaguem, nesses santos dias, todas as negligências dos outros tempos, o que faremos dignamente,
+                            abstendo-nos à oração com lágrimas, à leitura, à compunção do coração e à abstinência.
+                            Acrescentemos, pois, nestes dias, alguma coisa ao nosso encargo habitual: orações particulares, alguma privação no comer e no beber,
+                            de forma que cada um, por sua livre vontade, oferece a Deus, na alegria do Espírito Santo, alguma coisa mais do que lhe seja ordenado,
+                            isto é, mortifique seu corpo no comer, no beber, no sono, na liberdade de falar e na jovialidade e, que espere a Santa Páscoa com a
+                            alegria de um desejo todo espiritual. No entanto, cada um deverá dizer ao seu abade o que deseja oferecer,
+                            a fim de que, tudo se faça com o seu consentimento e o socorro de suas orações, porque tudo o que se faz sem a permissão do pai
+                            espiritual será considerado como presunção e vanglória e não terá recompensa.
+                            Que tudo se faça, pois, com a aprovação do abade (cap.49, da observância da Quaresma).</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    },
+                    {
+                        title: "Oitavo dia",
+                        content: `<h3>Oitavo dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> O escândalo da encarnação “Jesus foi para Nazaré, Sua terra, e Seus discípulos O acompanharam.
+                            Quando chegou o sábado, Jesus começou a ensinar na sinagoga. Muitos que O escutavam ficavam admirados e diziam:
+                            ‘De onde vem tudo isso? Onde foi que arranjou tanta sabedoria? E esses milagres que são realizados pelas mãos d’Ele?
+                            Esse homem não é o carpinteiro, filho de Maria e irmão de Tiago, de Joset, de Judas e de Simão? E suas irmãs não moram aqui conosco?’
+                            E ficaram escandalizados por causa de Jesus. Então, Cristo dizia para eles que um profeta só não é estimado em sua própria pátria,
+                            entre seus parentes e em sua família. Jesus não pôde fazer milagres em Nazaré. Apenas curou alguns doentes, pondo as mãos sobre eles.
+                            E ficou admirado com a falta de fé deles” (Mc 6,1-6).
+                            </p>
+                            <p>4 – Reflexão:<hr>Os conterrâneos de Jesus se escandalizam, não querem admitir que alguém como eles possa ter sabedoria superior à
+                            dos profissionais e realize ações que indiquem a presença de Deus. Para eles, o empecilho para a fé é a encarnação:
+                            Deus feito homem, situado num contexto social.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> Ponha-se à porta do mosteiro um ancião prudente que saiba receber e transmitir recado e,
+                            cuja maturidade, não lhe permita vaguear. O porteiro deve ficar alojado perto da porta, a fim de que, os que chegam encontrem-no
+                            sempre presente para os atender. Logo que alguém bater ou um pobre chamar, ele responderá: ‘Deo gratias’ ou ‘Benedicite’.
+                            Com toda a mansidão oriunda do temor a Deus, responda com presteza e fervorosa caridade.
+                            Se o porteiro necessitar de auxiliar, seja-lhe encaminhado um irmão mais moço.
+                            Se possível, o mosteiro deve ser construído, de tal modo que, todas as coisas necessárias, isto é, água, moinho, horta, oficinas e
+                            os diversos ofícios, exerçam-se dentro do mosteiro, a fim de que, não haja necessidade dos monges saírem e andarem fora,
+                            o que de nenhum modo convém as suas almas.
+                            Queremos que essa regra seja frequentemente lida na comunidade, para que nenhum irmão se desculpe sob pretexto de ignorância
+                            (cap.66, do porteiro dos mosteiros).</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    },
+                    {
+                        title: "Nono dia",
+                        content: `<h3>Nono dia</h3><hr>
+                            <p>1 – Oração da medalha de São Bento.</p>
+                            <p>2 –  Oração para obter qualquer graça.</p>
+                            <p>3 – Palavra de Deus: <hr> A missão dos discípulos “Jesus começou a percorrer as redondezas ensinando nos povoados.
+                            Chamou os doze discípulos, começou a enviá-los dois a dois e dava-lhes poder sobre os espíritos maus.
+                            Jesus recomendou que não levassem nada pelo caminho, além de um bastão; nem pão, nem sacola, nem dinheiro na cintura.
+                            Mandou que andassem de sandálias e que não levassem duas túnicas. E, Jesus disse ainda:
+                            ‘Quando vocês entrarem numa casa, fiquem aí até partirem. Se vocês forem mal recebidos num lugar e o povo não escutar vocês,
+                            quando saírem, sacudam a poeira dos pés como protesto contra eles’. Então, os discípulos partiram e pregaram para que as pessoas
+                            se convertessem. Expulsavam muitos demônios e curavam muitos doentes, ungindo-os com óleo” (Mc 6,6b-13).
+                            </p>
+                            <p>4 – Reflexão:<hr>Os discípulos são enviados para continuar a missão de Jesus: pedir mudança radical da orientação de vida (conversão),
+                            desalienar as pessoas (libertar dos demônios), restaurar a vida humana (curas).
+                            Os discípulos devem estar livres, ter bom senso e estar conscientes de que a missão vai provocar choque com os que não
+                            querem transformações.</p>
+                            <p>5 – Ladainha de São Bento.</p>
+                            <p>6 – Conhecendo a Regra de São Bento:<hr> Assim, como há um zelo mau de amargura que separa de Deus e conduz ao inferno,
+                            também existe o zelo bom que afasta dos vícios, conduz a Deus e à vida eterna.
+                            Exerçam, portanto, os monges esse zelo com amor fraterno, isto é, antecipem-se uns aos outros em honra e atenções.
+                            Tolerem com grande paciência as enfermidades de outrem, quer corporais, quer espirituais. Obedeçam uns aos outros à porfia.
+                            Nenhum procure aquilo que lhe parece vantajoso para si, mas sim, o que for útil para os outros.
+                            Ponham em ação, castamente, a caridade fraterna. Temam a Deus. Amem seu abade com afeição humilde e sincera.
+                            Nada, absolutamente nada, anteponham a Cristo, o qual se digne levar-nos, todos juntos, à vida eterna
+                            (cap.72, do bom zelo que os monges devem ter).</p>
+                            <p>7 – Oração conclusiva.</p><hr>
+                            `
+                    }
+                ],
+                prayers: {
+                    medal: `"A Cruz Sagrada seja a minha luz,
+                        Não seja o dragão o meu guia.
+                        Retira-te, satanás!
+                        Nunca me aconselhes coisas vãs.
+                        É mau o que tu me ofereces,
+                        Bebe tu mesmo do teu próprio veneno.
+                        Em nome do Pai e do Filho e do Espírito Santo. Amém!"`,
+                    grace: `Ó glorioso patriarca São Bento, que vos mostrastes sempre compassivo com os necessitados,
+                        fazei que também nós, recorrendo à vossa poderosa intercessão, obtenhamos auxílio em todas as nossas aflições.
+                        Que nas famílias reine a paz e a tranquilidade, afastem-se todas as desgraças, tanto corporais como espirituais,
+                        especialmente o pecado. Alcançai do Senhor a graça que vos suplicamos, obtendo-nos finalmente para que,
+                        ao terminar nossa vida nesse vale de lágrimas, possamos louvar a Deus convosco no Paraíso.
+                        Rogai por nós, glorioso patriarca São Bento, para que sejamos dignos das promessas de Cristo.`,
+                    litany: `Senhor, piedade Senhor, piedade. Cristo, piedade Cristo, piedade. Senhor, piedade Senhor, piedade.
+                        Cristo, piedade Cristo, piedade. Cristo, ouvi-nos Cristo, ouvi-nos. Cristo, atendei-nos Cristo, atendei-nos.
+                        Deus, Pai do céu, tende piedade de nós. Filho, Redentor do mundo, tende piedade de nós.
+                        Deus, Espírito Santo, tende piedade de nós. Santíssima Trindade, Único Deus, tende piedade de nós.
+                        Santa Maria, rogai por nós. Glória dos Patriarcas, rogai por nós. Compilador da Santa Regra, rogai por nós.
+                        Retrato de todas as virtudes, rogai por nós. Exemplo de Perfeição, rogai por nós. Pérola da Santidade, rogai por nós.
+                        Sol que resplandece na Igreja de Cristo, rogai por nós. Estrela que brilha na casa de Deus, rogai por nós.
+                        Inspirador de Todos os Santos, rogai por nós. Serafim de fogo, rogai por nós. Querubim transformado, rogai por nós.
+                        Autor de coisas maravilhosas, rogai por nós. Dominador dos demônios, rogai por nós. Modelo dos Cenobitas, rogai por nós.
+                        Destruidor dos ídolos, rogai por nós. Dignidade dos confessores da fé, rogai por nós. Consolador das almas, rogai por nós.
+                        Ajuda nas tribulações, rogai por nós. Santo Pai abençoado, rogai por nós.
+                        Cordeiro de Deus que tirais os pecados do mundo, perdoai-nos Senhor!
+                        Cordeiro de Deus que tirais os pecados do mundo, atendei-nos Senhor!
+                        Cordeiro de Deus que tirais os pecados do mundo, tende piedade de nós, Senhor!
+                        Refugiamo-nos debaixo de vossa proteção ó Santo Nosso Pai Abençoado. Não desprezeis as nossas necessidades e tribulações.
+                        Ajudai-nos na luta contra o inimigo malvado e, no nome do Senhor Jesus, alcançai-nos a vida eterna.
+                        V. Ele é abençoado por Deus. R. Aquele que, do céu, defende todos os seus filhos.`,
+                    conclusion: `Ó Deus, que fizestes o abade São Bento preclaro mestre na escola do Vosso serviço.
+                        Concedei que, nada preferindo ao Vosso amor, corramos de coração dilatado no caminho dos Vossos mandamentos.
+                        Por Nosso Senhor Jesus Cristo, na unidade do Espírito Santo. Amém.`
+                }
+            };
+
+        document.addEventListener('DOMContentLoaded', function() {
+        // Dados da novena de Nossa Senhora Aparecida
+        const novenaData = {
+            title: "Novena de Nossa Senhora Aparecida",
+            days: [
+                {
+                    title: "Primeiro dia",
+                    content: `
+                        <h3>Primeiro dia</h3>
+                        <hr>
+                        <p>1 – Meu Deus, vinde em meu auxílio. Senhor, apressai-vos em me socorrer.</p>
+                        <h4> Oração ao Divino Espírito Santo</h4>
+                        <p>2 – Vinde Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do Vosso Amor.
+                        Enviai o Vosso Espírito e tudo será criado e renovareis a face da terra.
+                        Oremos: Ó Deus que instruíste os corações dos vossos fiéis, com a luz do Espírito Santo,
+                        fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos da sua consolação.
+                        Por Cristo Senhor Nosso. Amém</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>3 – Virgem puríssima, concebida sem pecado, e desde aquele primeiro instante toda bela e sem mancha,
+                        gloriosa Maria, cheia de graça, Mãe de meu Deus, Rainha dos anjos e dos homens: eu vos saúdo humildemente como
+                        Mãe do meu Salvador, que com aquela estima, respeito e submissão, com que vos tratava, me ensinou quais sejam as
+                        honras e a veneração que eu devo prestar-vos; dignai-vos, eu vô-lo rogo, de receber as que nesta Novena vos consagro.
+                        Vós sois o seguro asilo dos pecadores penitentes, e assim tenho razão para recorrer a vós; sois Mãe de misericórdia,
+                        e por este título não podeis deixar de enternecer-vos à vista das minhas misérias;
+                        sois depois de Jesus Cristo toda a minha esperança, e por esta razão não podereis deixar de reconhecer a
+                        terna confiança que tenho em vós; fazei-me digno de chamar-me vosso filho, para que possa confiadamente dizer-vos:
+                        mostrai que sois nossa Mãe!</p>
+                        <h4> Primeiro Dia</h4>
+                        <p>6 Eis-me aqui aos vossos santíssimos pés, ó Virgem Imaculada! Convosco me alegro sumamente, porque desde a eternidade
+                        fostes eleita Mãe do Verbo eterno e preservada da culpa original. Eu bendigo e dou graças à Santíssima Trindade, que vos
+                        enriqueceu com este privilégio em vossa Conceição, e humildemente vos suplicamos me alcanceis a graça de vencer os tristes
+                        efeitos que em mim produziu o pecado. Ah! Senhor, fazei que eu os vença e jamais deixe de amar a meu Deus.</p>
+                        <h4> Jaculatória (ao final todos os dias) </h4>
+                        <p>Senhora Aparecida, milagrosa Padroeira, sede nossa guia nesta mortal carreira!
+                        Ó Virgem Aparecida, sacrário do Redendor, daí à alma desfalecida vosso poder e valor.
+                        Ó Virgem Aparecida, fiel e seguro norte, alcançai-nos graças na vida, favorecei-nos na morte!
+                        Pai Nosso, Ave-Maria, Glória.</p>
+                    `
+                },
+                {
+                    title: "Segundo dia",
+                    content: `
+                        <h3>Segundo dia</h3>
+                        <hr>
+                        <p>1 – Oração da medalha de São Bento.</p>
+                        <p>2 – Oração para obter qualquer graça.</p>
+                        <p>3 – Palavra de Deus: <hr> Jesus rejeita a popularidade fácil.
+                        "De madrugada, quando ainda estava escuro, Jesus se levantou e foi rezar num lugar deserto.
+                        Simão e seus companheiros foram atrás de Jesus e, quando O encontraram, disseram:
+                        'Todos estão Te procurando'. Jesus respondeu: 'Vamos para outros lugares, às aldeias da redondeza.
+                        Devo pregar também ali, pois foi para isso que Eu vim'.
+                        E Jesus andava por toda a Galileia, pregando nas sinagogas e expulsando os demônios" (Mc 1,35-39).</p>
+                        <p>4 – Reflexão:<hr>
+                        O deserto é o ponto de partida para a missão.
+                        Jesus encontra o Pai, que O envia para salvar os homens, mas encontra também a tentação:
+                        Pedro sugere que Jesus aproveite a popularidade conseguida num dia. É o primeiro diálogo com os discípulos e já se nota tensão.</p>
+                        <p>5 – Ladainha de São Bento.</p>
+                        <p>6 – Conhecendo a Regra de São Bento:<hr>
+                        Quando temos alguma coisa a solicitar aos homens poderosos, nós nos aproximamos com humildade e respeito.
+                        Com quanto maior razão devemos apresentar nossas súplicas com toda humildade e pureza de devoção ao Senhor Deus do Universo!
+                        Saibamos que não é pela multiplicidade de palavras que seremos atendidos, mas sim pela pureza do coração e a compunção das lágrimas.
+                        A prece deve ser, portanto, curta e pura, salvo se, porventura, venha a prolongar-se por afeto inspirado pela graça divina.
+                        Mas, em comunidade, que a oração seja curta e, dado o sinal pelo superior, levantem-se todos ao mesmo tempo
+                        (cap.20, reverência na oração).</p>
+                        <p>7 – Oração conclusiva.</p>
+                    `
+                },
+                {
+                    title: "Terceiro dia",
+                    content: `
+                        <h3>Terceiro dia</h3>
+                        <hr>
+                        <p>1 – Oração da medalha de São Bento.</p>
+                        <p>2 – Oração para obter qualquer graça.</p>
+                        <p>3 – Palavra de Deus: <hr> "Um leproso chegou perto de Jesus e pediu de joelhos:
+                        'Se queres, Tu tens o poder de me purificar'. Jesus ficou cheio de ira, estendeu a mão, tocou nele e disse:
+                        'Eu quero, fique purificado'. No mesmo instante, a lepra desapareceu e o homem ficou purificado.
+                        Então, Jesus o mandou logo embora, ameaçando-o severamente: 'Não conte nada para ninguém!
+                        Vá pedir ao sacerdote para examinar você e, depois, ofereça pela sua purificação o sacrifício que Moisés ordenou,
+                        para que seja um testemunho para eles'. Mas, o homem foi embora e começou a pregar muito e a espalhar a notícia.
+                        Por isso, Jesus não podia mais entrar publicamente numa cidade; Ele ficava fora, em lugares desertos.
+                        E de toda parte as pessoas iam procurá-Lo" (Mc 1,40-45).</p>
+                        <p>4 – Reflexão:<hr>
+                        O leproso era marginalizado, devendo viver fora da cidade, longe do convívio social, por motivos higiênicos e religiosos (Lv 13,45-46).
+                        Jesus fica irado contra uma sociedade que produz a marginalização.
+                        Por isso, o homem curado deve apresentar-se para dar testemunho contra um sistema que não cura,
+                        mas só declara quem pode ou não participar da vida social. O marginalizado agora se torna testemunho vivo que anuncia Jesus,
+                        Aquele que purifica. E Jesus está fora da cidade, lugar que se torna o centro de nova relação social:
+                        o lugar dos marginalizados é o lugar onde se pode encontrar o Senhor.</p>
+                        <p>5 – Ladainha de São Bento.</p>
+                        <p>6 – Conhecendo a Regra de São Bento:<hr>
+                        Durma cada um em uma cama.
+                        Tenham seus leitos de acordo com a profissão do monge e segundo as ordens do abade.
+                        Se for possível, durmam todos em um mesmo lugar; porém, se o grande número não o permitir, durmam dez ou vinte juntamente,
+                        tendo com eles monges mais velhos para vigiá-los. Uma lâmpada iluminará o dormitório, sem interrupção, até o amanhecer.
+                        Os monges dormirão vestidos, cingidos com os cintos ou cordões, mas não terão faca a seu lado, para que não se firam enquanto
+                        dormem e sempre estejam prontos e, assim, dado o sinal, levantem-se sem demora,
+                        apressem-se mutuamente e antecipem-se no oficio divino, mas com toda a gravidade e modéstia.
+                        Que os irmãos mais jovens não tenham leitos juntos, mas intercalados com os dos mais velhos.
+                        Levantando-se para o ofício divino, despertem-se uns aos outros com moderação, a fim de que não tenham desculpa os sonolentos
+                        (cap.22, o sono dos monges).</p>
+                        <p>7 – Oração conclusiva.</p>
+                    `
+                },
+                // Adicione os demais dias aqui (do quarto ao nono dia)
+                {
+                    title: "Quarto dia",
+                    content: `<h3>Quarto dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> Jesus rejeita a hipocrisia social. “Jesus saiu de novo para a beira do mar.
+                Toda a multidão ia ao Seu encontro e Ele a ensinava. Enquanto ia caminhando, Jesus viu Levi, o filho de Alfeu,
+                sentado na coletoria de impostos. Então, disse-lhe: ‘Siga-Me’. Levi se levantou e O seguiu.
+                Mais tarde, Jesus estava comendo na casa de Levi.
+                Havia vários cobradores de impostos e pecadores na mesa com Jesus e Seus discípulos; com efeito, eram muitos os que O seguiam.
+                Alguns doutores da lei, que eram fariseus, viram que Jesus estava comendo com pecadores e cobradores de impostos.
+                Então, eles perguntaram aos discípulos: ‘Por que Jesus come e bebe junto com os cobradores de impostos e pecadores?’.
+                Jesus ouviu e respondeu: “As pessoas que têm saúde não precisam de médico, mas só as que estão doentes.
+                Eu não vim para chamar os justos e, sim, os pecadores” (Mc 2,13-17).
+                </p>
+                <p>4 – Reflexão:<hr>
+                Os cobradores de impostos eram desprezados e marginalizados, porque colaboravam com a dominação romana,
+                cobrando imposto e, em geral, aproveitando para roubar. Jesus rompe os esquemas sociais que dividem os homens em bons e maus,
+                puros e impuros. Chamando um cobrador de impostos para ser Seu discípulo, e comendo com os pecadores,
+                Ele mostra que Sua missão é reunir e salvar aqueles que a sociedade hipócrita rejeita como maus.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> Zele-se, com grande cuidado, para que esse vício da propriedade seja arrancado pela raiz no
+                mosteiro. Ninguém ouse dar ou receber coisa alguma sem a autorização do abade, nem possuir algo próprio, absolutamente nada,
+                nem livro, nem tabuinha (de escrever), nem estilete. Em uma palavra: coisa nenhuma, já que não lhes é lícito ter a seu arbítrio
+                sequer o próprio corpo nem a própria vontade. Mas devem esperar do pai do mosteiro tudo de que necessitam.
+                Não seja lícito a ninguém possuir o que não lhe seja dado pelo abade ou por ele permitido ter.
+                Seja tudo comum a todos, como está escrito e, que ninguém tenha a ousadia de tornar seu qualquer objeto, nem mesmo por palavras.
+                Se alguém se deixar levar por tão detestável vício, será advertido a primeira e segunda vez. Se não se emendar,
+                será submetido à correção (cap.33, se os monges devem ter alguma coisa de próprio).</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                },
+                {
+                    title: "Quinto dia",
+                    content: `<h3>Quinto dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> “Num dia de sábado, Jesus estava passando por uns campos de trigo.
+                Os discípulos iam abrindo caminho e arrancando as espigas. Então, os fariseus perguntaram a Jesus:
+                ‘Vê: por que os teus discípulos estão fazendo o que não é permitido em dia de sábado?’.
+                Jesus perguntou aos fariseus: ‘Vocês nunca leram o que Davi e seus companheiros fizeram quando estavam passando necessidade e sentindo fome?
+                Davi entrou na casa de Deus, no tempo em que Abiatar era Sumo Sacerdote, comeu dos pães oferecidos a Deus e os deu também
+                para os seus companheiros. No entanto, só os sacerdotes podem comer desses pães'”. Jesus acrescentou:
+                “O sábado foi feito para servir ao homem e não o homem para servir ao sábado.
+                Portanto, o Filho do Homem é Senhor até mesmo no Sábado” (Mc 2,23-28).
+                </p>
+                <p>4 – Reflexão:<hr>
+                O centro da obra de Deus é o homem e cultuar Deus é fazer o bem a ele.
+                Não se trata de estreitar ou alargar a lei do sábado, mas de dar sentido totalmente novo a todas as estruturas e
+                leis que regem as relações entre os homens, porque só é bom aquilo que faz o homem crescer e ter mais vida.
+                Toda lei que oprime o homem é lei contra a própria vontade de Deus e deve ser abolida.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> Antes de tudo e acima de tudo, deve-se cuidar dos enfermos,
+                que deverão ser servidos como se fossem o Cristo em pessoa (…). De seu lado, os doentes considerem que são servidos em honra de
+                Deus e não entristeçam, com exigências supérfluas, os irmãos que os servem.
+                Contudo, os doentes devem ser suportados com paciência, porque, por meio deles, adquire-se maior recompensa.
+                O abade vigie, portanto, com todo o cuidado, para que não sofram nenhuma negligência.
+                Haja uma cela separada para os enfermos e, para servi-los, um irmão temente a Deus, diligente e solícito.
+                O uso dos banhos será conhecido aos doentes todas as vezes que for conveniente, mas aos que estão com saúde,
+                principalmente aos jovens, seja raramente concedido.
+                A alimentação de carne seja concedida aos doentes e aos que se acham debilitados,
+                mas tão logo se restabeleçam retomarão a abstinência habitual.
+                Tenha, pois, o abade o máximo cuidado para que os celeireiros e os enfermeiros nada negligenciem no serviço aos doentes,
+                pois ele é o responsável por todas as faltas em que possam incorrer seus discípulos (cap.36, dos irmãos enfermos).</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                },
+                {
+                    title: "Sexto dia",
+                    content: `<h3>Sexto dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> Nisso chegaram a mãe e os irmãos de Jesus; ficaram do lado de fora e mandaram chamá-Lo.
+                Havia uma multidão sentada ao redor de Jesus. Então, lhe disseram: ‘Olha, tua mãe e teus irmãos estão aí fora e te procuram’.
+                Jesus perguntou: ‘Quem é Minha mãe e Meus irmãos?” Então, Jesus olhou para as pessoas que estavam sentadas ao seu redor e disse:
+                ‘Aqui estão Minha mãe e Meus irmãos. Quem faz a vontade de Deus, esse é Meu irmão, minha irmã e Minha mãe'” (Mc 3,31-35).
+                </p>
+                <p>4 – Reflexão:<hr>Enquanto a família, segundo a carne, está “fora”, a família segundo o compromisso da fé está “dentro”,
+                ao redor de Jesus. Sua verdadeira família é formada por aqueles que realizam, na própria vida, a vontade de Deus,
+                que consiste em continuar a missão de Jesus.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> Se bem que o homem, já por natureza, seja levado à compaixão para com essas duas idades,
+                a velhice e a infância, também a autoridade da regra deve intervir no que lhes diz respeito.
+                Tenha-se, pois, sempre em vista, sua fraqueza e não se mantenha, em relação a eles, o rigor da regra no que diz respeito à alimentação;
+                Mas se use, em seu favor, condescendência misericordiosa, permitindo que antecipem as horas regulares das refeições
+                (cap.37, dos anciãos e das crianças)..</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                },
+                {
+                    title: "Sétimo dia",
+                    content: `<h3>Sétimo dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> O mistério da missão de Jesus “Quando se acharam a sós, os que O cercavam e os doze,
+                perguntaram a Jesus o que significavam as parábolas. Ele disse para eles: ‘Para vocês, foi dado o mistério do Reino de Deus;
+                para os que estão fora, tudo acontece em parábolas, para que olhem, mas não vejam; escutem, mas não compreendam;
+                para que não se convertam e não sejam perdoados'” (Mc 4,10-12).
+                </p>
+                <p>4 – Reflexão:<hr>As parábolas são histórias que ajudam a ler e compreender toda a missão de Jesus.
+                Mas é preciso “estar dentro”, isto é, seguir Jesus para perceber que o Reino de Deus está se aproximando por meio de Sua ação.
+                Os que não seguem Jesus ficam “por fora” e nada podem compreender.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> A vida de um monge deve ser, em todo tempo, observância da Quaresma.
+                Como, todavia, essa perfeição apenas se encontra em pequeno número, exortamos os irmãos a que conservem vida muito pura
+                durante os dias da Quaresma e apaguem, nesses santos dias, todas as negligências dos outros tempos, o que faremos dignamente,
+                abstendo-nos à oração com lágrimas, à leitura, à compunção do coração e à abstinência.
+                Acrescentemos, pois, nestes dias, alguma coisa ao nosso encargo habitual: orações particulares, alguma privação no comer e no beber,
+                de forma que cada um, por sua livre vontade, oferece a Deus, na alegria do Espírito Santo, alguma coisa mais do que lhe seja ordenado,
+                isto é, mortifique seu corpo no comer, no beber, no sono, na liberdade de falar e na jovialidade e, que espere a Santa Páscoa com a
+                alegria de um desejo todo espiritual. No entanto, cada um deverá dizer ao seu abade o que deseja oferecer,
+                a fim de que, tudo se faça com o seu consentimento e o socorro de suas orações, porque tudo o que se faz sem a permissão do pai
+                espiritual será considerado como presunção e vanglória e não terá recompensa.
+                Que tudo se faça, pois, com a aprovação do abade (cap.49, da observância da Quaresma).</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                },
+                {
+                    title: "Oitavo dia",
+                    content: `<h3>Oitavo dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> O escândalo da encarnação “Jesus foi para Nazaré, Sua terra, e Seus discípulos O acompanharam.
+                Quando chegou o sábado, Jesus começou a ensinar na sinagoga. Muitos que O escutavam ficavam admirados e diziam:
+                ‘De onde vem tudo isso? Onde foi que arranjou tanta sabedoria? E esses milagres que são realizados pelas mãos d’Ele?
+                Esse homem não é o carpinteiro, filho de Maria e irmão de Tiago, de Joset, de Judas e de Simão? E suas irmãs não moram aqui conosco?’
+                E ficaram escandalizados por causa de Jesus. Então, Cristo dizia para eles que um profeta só não é estimado em sua própria pátria,
+                entre seus parentes e em sua família. Jesus não pôde fazer milagres em Nazaré. Apenas curou alguns doentes, pondo as mãos sobre eles.
+                E ficou admirado com a falta de fé deles” (Mc 6,1-6).
+                </p>
+                <p>4 – Reflexão:<hr>Os conterrâneos de Jesus se escandalizam, não querem admitir que alguém como eles possa ter sabedoria superior à
+                dos profissionais e realize ações que indiquem a presença de Deus. Para eles, o empecilho para a fé é a encarnação:
+                Deus feito homem, situado num contexto social.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> Ponha-se à porta do mosteiro um ancião prudente que saiba receber e transmitir recado e,
+                cuja maturidade, não lhe permita vaguear. O porteiro deve ficar alojado perto da porta, a fim de que, os que chegam encontrem-no
+                sempre presente para os atender. Logo que alguém bater ou um pobre chamar, ele responderá: ‘Deo gratias’ ou ‘Benedicite’.
+                Com toda a mansidão oriunda do temor a Deus, responda com presteza e fervorosa caridade.
+                Se o porteiro necessitar de auxiliar, seja-lhe encaminhado um irmão mais moço.
+                Se possível, o mosteiro deve ser construído, de tal modo que, todas as coisas necessárias, isto é, água, moinho, horta, oficinas e
+                os diversos ofícios, exerçam-se dentro do mosteiro, a fim de que, não haja necessidade dos monges saírem e andarem fora,
+                o que de nenhum modo convém as suas almas.
+                Queremos que essa regra seja frequentemente lida na comunidade, para que nenhum irmão se desculpe sob pretexto de ignorância
+                (cap.66, do porteiro dos mosteiros).</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                },
+                {
+                    title: "Nono dia",
+                    content: `<h3>Nono dia</h3><hr>
+                    <p>1 – Oração da medalha de São Bento.</p>
+                <p>2 –  Oração para obter qualquer graça.</p>
+                <p>3 – Palavra de Deus: <hr> A missão dos discípulos “Jesus começou a percorrer as redondezas ensinando nos povoados.
+                Chamou os doze discípulos, começou a enviá-los dois a dois e dava-lhes poder sobre os espíritos maus.
+                Jesus recomendou que não levassem nada pelo caminho, além de um bastão; nem pão, nem sacola, nem dinheiro na cintura.
+                Mandou que andassem de sandálias e que não levassem duas túnicas. E, Jesus disse ainda:
+                ‘Quando vocês entrarem numa casa, fiquem aí até partirem. Se vocês forem mal recebidos num lugar e o povo não escutar vocês,
+                quando saírem, sacudam a poeira dos pés como protesto contra eles’. Então, os discípulos partiram e pregaram para que as pessoas
+                se convertessem. Expulsavam muitos demônios e curavam muitos doentes, ungindo-os com óleo” (Mc 6,6b-13).
+                </p>
+                <p>4 – Reflexão:<hr>Os discípulos são enviados para continuar a missão de Jesus: pedir mudança radical da orientação de vida (conversão),
+                desalienar as pessoas (libertar dos demônios), restaurar a vida humana (curas).
+                Os discípulos devem estar livres, ter bom senso e estar conscientes de que a missão vai provocar choque com os que não
+                querem transformações.</p>
+                <p>5 – Ladainha de São Bento.</p>
+                <p>6 – Conhecendo a Regra de São Bento:<hr> Assim, como há um zelo mau de amargura que separa de Deus e conduz ao inferno,
+                também existe o zelo bom que afasta dos vícios, conduz a Deus e à vida eterna.
+                Exerçam, portanto, os monges esse zelo com amor fraterno, isto é, antecipem-se uns aos outros em honra e atenções.
+                Tolerem com grande paciência as enfermidades de outrem, quer corporais, quer espirituais. Obedeçam uns aos outros à porfia.
+                Nenhum procure aquilo que lhe parece vantajoso para si, mas sim, o que for útil para os outros.
+                Ponham em ação, castamente, a caridade fraterna. Temam a Deus. Amem seu abade com afeição humilde e sincera.
+                Nada, absolutamente nada, anteponham a Cristo, o qual se digne levar-nos, todos juntos, à vida eterna
+                (cap.72, do bom zelo que os monges devem ter).</p>
+                <p>7 – Oração conclusiva.</p><hr>`
+                }
+            ],
+
+document.addEventListener('DOMContentLoaded', function() {
+        // Dados da novena de Nossa Senhora Edwiges
+        const novenaData = {
+            title: "Novena de Nossa Senhora Edwiges",
+            days: [
+                {
+                    title: "Primeiro dia",
+                    content: `
+                        <h3>Primeiro dia</h3>
+                        <hr>
+                        <h4>A meditação deste dia é para o desapego e a mortificação.</h4>
+                        <p>2 – Se alguém deseja ser um cristão verdadeiro, não deve gostar de comodismo. O bem-estar não é condenável, principalmente nos casos de pouca saúde ou quando exigido pelas circunstâncias da vida. Mas o que a vida cristã não admite é a procura exagerada do conforto numa exigência esplendorosa e a utilização do dinheiro só para luxos e prazeres.
+                        Podemos desfrutar de alguma comodidade quando temos posses para isso. Ter bens não é contra o Evangelho; a virtude ou o pecado está em saber, ou não, usá-los. Se Deus nos favoreceu com bens terrenos, vamos utilizá-los para o nosso bem e o do próximo. Não permitamos que, por causa do dinheiro, nosso coração fique fechado às necessidades do outro. Esse era o procedimento de Santa Edwiges; era rica em posses, mas tinha o coração livre e desapegado.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>
+                    `
+                },
+                {
+                    title: "Segundo dia",
+                    content: `
+                        <h3>Segundo dia</h3>
+                        <hr>
+                        <h4>A meditação deste dia é saber sofrer como Jesus.</h4>
+                        <p>Quando alguém é atingido na saúde por alguma doença passa a lamentar-se. No entanto, seria conveniente pensar que, em vez de saúde, podia se perder a vida. Sendo assim, todas as vezes que nos vier alguma doença, em vez de ficarmos a reclamar contra tudo e contra todos, abandonemo-nos inteiramente à vontade de Deus.Quando se deixa a Providência agir conosco, nunca se é dominado pela inquietação, pelo desgosto ou pelo desânimo. Convém não esquecer que não há somente os males do corpo, mas também os males da alma, por exemplo, o pecado que devemos evitar. Santa Edwiges foi muito provada por Deus em toda a sua vida. Não reclamava, apenas dizia: “Em tuas mãos, Senhor…”</p>
+                         <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>
+                    `
+                },
+                {
+                    title: "Terceiro dia",
+                    content: `
+                        <h3>Terceiro dia</h3>
+                        <hr>
+                        <h4>A meditação deste dia é a de sorrir sempre.</h4>
+                        <p>O bom filho da Igreja não tem motivo para andar de “cara amarrada”. Por isso, será muito benéfica a resolução de sorrir sempre. Sorrir para Deus, sorrir para o próximo, sorrir para si mesmo. O amigo que nos ajuda, o transeunte que nos cumprimenta, o sorriso de uma criança, a flor de um jardim, o balançar das ondas, o sol a brilhar, a lua que nos encanta, as estrelas que brilham… Tudo isso é motivo de alegria para o nosso coração. Se somos jovens, alegremo-nos pela mocidade que possuímos. Se somos de idade madura, exultemos pelos dias que já vivemos. Se já chegamos à velhice, aprendamos que a coisa mais bela é saber envelhecer… Assim era Santa Edwiges: um sorriso para todos que a cercavam.</p>
+                         <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>
+                    `
+                },
+                // Adicione os demais dias aqui (do quarto ao nono dia)
+                {
+                    title: "Quarto dia",
+                    content: `<h3>Quarto dia</h3><hr>
+                <h4>A meditação deste dia é sempre dar e nunca recuar.</h4>
+                <p>Nunca devemos perder as ocasiões que Deus nos oferece para que façamos alguma coisa por nosso irmão. Deus nos pede que mantenhamos sempre vivo no interior do coração um desejo ardente de dar e nunca recuar. Se assim procedermos, Deus estará pronto para nos favorecer. Se o nosso coração estiver sempre aberto para dar, poderemos esperar de Deus a retribuição. Mas precisamos dar sem egoísmo, sem esperar nada em troca. Dar com alegria e sem constrangimento. A recompensa talvez não venha agora, mas depois será certa. Outro não era o proceder de Santa Edwiges, dia e noite, fazendo o bem, confiando apenas em Deus.</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                },
+                {
+                    title: "Quinto dia",
+                    content: `<h3>Quinto dia</h3><hr>
+                   <h4>Meditação: saber bem falar e saber se calar.</h4>
+                <p>Diz o apóstolo São Tiago que o homem perfeito é aquele que não peca pela língua. Realmente, quantas pessoas matam sua alma porque não sabem controlar a língua? Nosso Senhor dizia que não é pecado o que entra pela boca, mas o que sai do coração. O nome alheio nos deve ser tão caro quanto o nosso. Não devemos divulgar o que os outros não têm o direito de saber. Quantas vezes o silêncio em torno de certos assuntos livra-nos de situações embaraçosas? A língua é uma arma de dois gumes: é perigosa e pode fazer muito bem. Na maioria das vezes é melhor calar do que falar. Não se nega, com isso, que há momentos em que podemos e devemos falar. Mas o cuidado no falar deve ser muito grande, porque facilmente cometemos exageros e enganos. Esta foi a vida de Santa Edwiges: a tudo e a todos ouvia, mas guardava todas as coisas no coração.</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                },
+                {
+                    title: "Sexto dia",
+                    content: `<h3>Sexto dia</h3><hr>
+                    <h4>Meditação: confiança em Deus nas dificuldades.</h4>
+                <p>Quantas pessoas ficam atemorizadas e cheias de pavor, até o ponto de perderem a confiança em Deus, ao ver os inimigos da fé ameaçarem de morte a Igreja de Cristo? Os que assim procedem começam a esquecer as palavras de Jesus sobre o tratamento dado a Ele próprio: “Se tratam assim o madeiro verde, que farão com o seco?” Depois, convém lembrar que Jesus faz das perseguições uma bem-aventurança. Também é palavra d’Ele: “Bem-aventurados os que são perseguidos por amor da justiça!”. Se Deus permite as perseguições à Igreja, também dá a força e a graça para que ela seja vitoriosa. “As portas do inferno não prevalecerão…” Santa Edwiges tinha esta confiança em Deus, total e absoluta.</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                },
+                },
+                {
+                    title: "Sétimo dia",
+                    content: `<h3>Sétimo dia</h3><hr>
+                    h4>Meditação: saber lutar sem desanimar.</h4>
+                <p>Na batalha, não devemos fazer questão de vencer, mas de lutar. Lutar é nosso dever, mas a vitória pertence a Deus. Na vida espiritual, as pessoas só pensam no triunfo e no sucesso, sem dar muita importância aos embates que é preciso enfrentar para atingir o fim desejado. Muitos gostam de encontrar o prato pronto, como se diz. Outros acham que, por já haverem conquistado um certo sossego espiritual, não necessitam mais estar alertas. São pessoas que só porque fazem certas práticas espirituais pensam estar salvas e livres de qualquer perigo. Coitadas, não sabem que o inimigo não dorme. A Palavra de Cristo continua válida: “Estai vigilantes…” Outra coisa não fazia Santa Edwiges, dia e noite, em vigílias constantes, permanecia sempre atenta às investidas do mal.</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                },
+                },
+                {
+                    title: "Oitavo dia",
+                    content: `<h3>Oitavo dia</h3><hr>
+                   h4>Meditação: dar valor às pequenas coisas.</h4>
+                <p>O verdadeiro caminho da santidade consiste em fazer sempre com amor as pequenas coisas das quais está cheia a nossa vida. Um alfinete apanhado do chão, com amor, pode salvar uma alma… Animadas pelo amor, essas coisas podem salvar uma alma e se transformarem em um grande ramalhete, do qual Deus tirará a Sua glória. A nossa dificuldade está em não sabermos aproveitar as ocasiões que se apresentam diante de nós. Julgamos que só os grandes feitos, os sacrifícios, os grandes sofrimentos é que levam à perfeição. Nada mais errado. Os pequenos momentos de cada dia é que são os degraus que nos levam seguramente a Deus. “Se não vos tornardes como crianças, não entrareis no reino dos céus”, disse o Mestre. Santa Edwiges assim procedeu, não deixava passar nenhuma oportunidade de santificar seu coração..</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                },
+                {
+                    title: "Nono dia",
+                    content: `<h3>Nono dia</h3><hr>
+                    h4>A meditação deste dia é cuidar de si, salvar a própria alma.</h4>
+                <p>Hoje, 16 de outubro, festejamos o Dia de Santa Edwiges, que mesmo antes do sepultamento já realizava milagres que também serviram para sua canonização. Conta-se que a irmã Jutha, que tinha uma mão paralisada por causa de grande inflamação, ficou curada ao tocar o corpo da santa, ainda insepulta. Irmã Marta também sofria de um mal incurável segundo os especialistas, e também ficou curada ao tocar Edwiges. De todas as partes ouvia-se falar que por sua intercessão realizavam-se curas de doentes. Cegos viam, mudos falavam, paralíticos andavam e endividados saíam de seus apuros. Muitos fatos foram atestados, como juramento das pessoas que se viam curadas. A Igreja ainda não tinha se pronunciado oficialmente e o povo já a havia canonizado. Para o povo ela era a bem-aventurada Edwiges, Santa Edwiges. </p>
+                <p> Diante dos inúmeros testemunhos de tantos fatos, a Igreja começou um processo para examinar a vida, as virtudes, os fatos e a santidade da duqueza de Silésia e da Polônia. O processo de canonização demorou porque o Papa Urbano IV veio a falecer, então quem ocupou o trono foi Clemente IV. Este já estava a par da vida de Santa Edwiges, mas exigiu mais um milagre para ter confirmada a santidade da nobre duquesa. Como exigira um milagre para a canonização, ele mesmo pediu uma graça para Edwiges: Que ela curasse sua filha cega. Durante a celebração de uma Missa pediu fervorosamente a graça. Deus dignou-se a ouvi-lo, e a jovem recuperou logo a visão. O Papa viu assim bem clara a vontade de Deus em ver sua filha Edwiges ser invocada como santa e não só pelo povo, mas oficialmente pela Igreja.</p>
+                <p> Hoje, passados mais de setecentos anos de sua peregrinação pela Terra, a memória de Edwiges continua viva na devoção de uma multidão de devotos na Europa, na América e, em especial, no Brasil, onde temos vários templos em sua homenagem. Muitas pessoas, inteiramente dominadas pelo desejo de fazerem o bem aos outros, chegam a negligenciar os próprios interesses espirituais, quando o primeiro cuidado do cristão deve ser salvar a sua alma.</p>
+                <p> Nosso Senhor disse que de nada valerá ao homem conquistar o mundo inteiro se não conseguir salvar a sua alma. A caridade bem ordenada começa por você mesmo. Para converter outras almas, é indispensável que tenhamos convertido a nós mesmos. Ninguém dá o que não possui. De que adianta querer tirar um cisco do olho de nosso irmão, se temos uma trave em nossos olhos? Os antigos já diziam: “Médico, cura-te a ti mesmo”. Fazer o bem aos outros é uma coisa muito bonita, mas sem prejuízo de nossa própria santificação. Também nesse ponto Santa Edwiges é nosso modelo. Cuidava dos outros, mas sem se descuidar de si mesma.</p>
+                <h4> Oração para todos os dias </h4>
+                        <p>Santa Edwiges, que fostes na Terra amparo para os pobres e desvalidos e socorro dos endividados, confiante vos peço que, no Céu, onde gozais o eterno prêmio da caridade que praticastes, sede minha advogada, concedei-me a graça de que tanto preciso (dizer a graça) e, por fim, a graça suprema da salvação eterna. Amém.</p>
+                        <h4> Rezar:</h4>
+                        <li>Pai-nosso
+                        Ave-Maria
+                        Glória ao Pai</li>
+
+                        <p>Santa Edwiges, rogai por nós!</p>`
+                }
+            ],
+
+
+
+        // Dados da novena de Santo Antônio
+                const novenaData = {
+                    title: "Novena de Santo Antônio",
+                    days: [
+                        {
+                            title: "Primeiro dia",
+                            content: `
+                                <h3>Primeiro dia</h3>
+                                <hr>
+                                <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Não só de pão vive o homem, mas de toda Palavra que sai da boca de Deus”.</h4>
+                                <h4>Palavra do Santo: “São os pobres, os simples e os humildes que têm fome e sede da Palavra da Vida”.</h4>
+                                <p>2 – Senhor, a Tua Palavra é alimento do nosso Espírito e luz em nosso caminho. Abres nosso coração para acolhê-la, nossa mente para entendê-la e motivai nossa vontade para praticá-la. Por intercessão de Santo Antônio, mestre do Evangelho, fazei com que consigamos orientar nossa vida pessoal, familiar e comunitária com a verdade libertadora de Tua Palavra. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>
+
+                            `
+                        },
+                        {
+                            title: "Segundo dia",
+                            content: `
+                                <h3>Segundo dia</h3>
+                                <hr>
+                                <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Tudo o que pedirdes com fé na oração, vós alcançareis” (Mt 21,22).</h4>
+                                <h4>Palavra do Santo: “A pessoa reza quando adere a Deus no amor e, em certo sentido, fala com Deus de maneira familiar e devota”.</h4>
+                                <p>2 – Senhor, nós somos necessitados de mais vida e reconhecemos que Vós sois a fonte de todos os bens. A Vós recorremos na oração para nos manter em sintonia convosco. De coração arrependido, pedimos perdão de nossos pecados. De coração agradecido, louvamo-Vos pelas Vossas maravilhas em favor da vida. Com Santo Antônio, mestre da oração, estamos em Vossa presença como filhos. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>
+                            `
+                        },
+                        {
+                            title: "Terceiro dia",
+                            content: `
+                                <h3>Terceiro dia</h3>
+                                <hr>
+                                <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Aquele que pratica a verdade vem para a luz. Torna-se, assim, claro que as suas obras são feitas em Deus” (Jo 3,21).</h4>
+                                <h4>Palavra do Santo: A verdade convence e “nossa linguagem é penetrante quando é nosso agir que fala”.</h4>
+                                <p>Ó Santo Antônio, homem cheio de sabedoria, que por meio de seus ensinamentos foste uma luz para a Igreja, ilumina o nosso caminho com a verdade do Evangelho e ensina a nossa sociedade a distinguir o bem do mal, para que jamais nos deixemos envolver pelas trevas do erro e da mentira. Por Cristo, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>
+                            `
+                        },
+                        // Adicione os demais dias aqui (do quarto ao nono dia)
+                        {
+                            title: "Quarto dia",
+                            content: `<h3>Quarto dia</h3><hr>
+                           <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>“Os apóstolos disseram ao Senhor: ‘Aumenta-nos a fé!’. Disse o Senhor: ‘Se tiverdes fé como um grão de mostarda, direis a esta amoreira: Arranca-te e transplanta-te no mar, e ela vos obedecerá'” (Lc 17,5-6).</h4>
+                                <h4>Palavra do Santo: “Para o cristão, crer em Deus não significa tanto acreditar que Ele é verdadeiro e fiel; significa sim acreditar amando”.</h4>
+                                <p> Senhor, nós vos agradecemos pelo dom da fé, que nos faz ver além das aparências as pessoas e os fatos. Fazei que nos dediquemos continuamente no crescimento da fé pelo conhecimento da Vossa Palavra, pela oração e a busca sincera da verdade. Que o exemplo de Santo Antônio nos ajude a viver uma fé sincera e corajosa, forte e segura. Por Nosso Senhor Jesus Cristo, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        },
+                        {
+                            title: "Quinto dia",
+                            content: `<h3>Quinto dia</h3><hr>
+                        <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “A tribulação produz a paciência, a paciência prova a fidelidade e a fidelidade comprovada produz a esperança. E a esperança não decepciona” (Rm 5,4-5).</h4>
+                                <h4>Palavra do Santo: “A esperança é a expectativa dos bons futuros. Ao desesperado falta a coragem para progredir”.</h4>
+                                <p> Senhor, como faz bem ter esperança e cultivá-la! Em Vós nossas esperanças sempre encontram resposta. E a cada resposta que vem de vós, nasce uma nova esperança. Nós vos pedimos, Senhor, que nosso coração seja fortalecido pela virtude da esperança e que nosso olhar se fixe lá onde se encontram as verdadeiras e eternas alegrias. Com Santo Antônio, renovai nossas esperanças em Jesus Cristo, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        },
+                        {
+                            title: "Sexto dia",
+                            content: `<h3>Sexto dia</h3><hr>
+                           <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “O meu mandamento é este: amai-vos uns aos outros, assim como Eu vos amei. Não existe maior amor do que dar a vida pelos amigos” (Jo 15,13).</h4>
+                                <h4>Palavra do Santo: “Existe um só amor para com Deus e para com o próximo. Este é o Espírito Santo, porque Deus é amor”.</h4>
+                                <p> Senhor, Vós sois amor revelado na Trindade. Por amor nos criastes e por amor nos sustentais. No amor nos salvastes e no amor nos destes o primeiro e o maior de todos os mandamentos. Com Santo Antônio, modelo de amor, possamos nos dedicar ao Vosso serviço, no serviço dos irmãos. Senhor, que Vosso amor se torne sempre mais a grande força transformadora do mundo. Por Cristo, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        },
+                        },
+                        {
+                            title: "Sétimo dia",
+                            content: `<h3>Sétimo dia</h3><hr>
+                            <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Jesus Cristo é sempre o mesmo ontem, hoje e por toda a eternidade. Não vos deixeis desviar por doutrinas estranhas” (Hb 13,8-9).</h4>
+                                <h4>Palavra do Santo: “Ele veio para ti para poderes ir a Ele”.</h4>
+                                <p> Senhor, Vós revelastes o Vosso amor, a Vossa bondade, o Vosso perdão e a imagem em Cristo Jesus. Fazei com que possamos reconhecê-Lo e amá-Lo, segui-Lo e indicá-Lo sempre aos nossos irmãos, pelo exemplo de vida, por nossas boas obras e pela nossa palavra. Por intercessão de Santo Antônio, fazei com que nossa fé seja sempre mais viva e nossa missão sempre mais corajosa e fiel. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        },
+                        },
+                        {
+                            title: "Oitavo dia",
+                            content: `<h3>Oitavo dia</h3><hr>
+                        <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “O Espírito Santo, que o Pai vai enviar em Meu nome, vos ensinará todas as coisas e vos lembrará tudo o que Eu vos disse” (Jo 14,26)</h4>
+                                <h4>Palavra do Santo: “Em contato com o Espírito Santo, a alma vai, pouco a pouco, perdendo suas manchas, sua frieza e sua dureza, transformando-se totalmente naquele fogo aceso nela”.</h4>
+                                <p> Ó Deus, Vosso Espírito criou do nada todas as coisas; tornou-se a força dos profetas e a coragem dos mártires. Pelo Espírito Santo, Vosso Filho foi concebido no seio de Maria e por Ele nasceu a Igreja no mundo. Vosso Espírito fez de Antônio o santo de todos os povos e o pregador de Vossa Palavra. Que sua luz nos ilumine sempre e nos transforme, de pecadores que somos, em santos para vossa glória. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        },
+                        {
+                            title: "Nono dia",
+                            content: `<h3>Nono dia</h3><hr>
+                          <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Maria, Tu és feliz, porque acreditaste, pois se hão de cumprir as coisas que da parte do Senhor te foram ditas” (Lc 1,45).</h4>
+                                <h4>Palavra do Santo: “O Senhor criou o paraíso terrestre e colocou nele o homem, para que o cultivasse e o guardasse: infelizmente, Adão o cultivou mal. Foi então necessário que Deus plantasse outro paraíso, muitíssimo mais belo: Nossa Senhora”.</h4>
+                                <p> Rainha nossa, insigne Mãe de Deus, nós te pedimos: fazes com que nossos corações fiquem repletos da graça divina e resplandeçam de alegria celeste. Fortalece-os com a Tua fortaleza e enriquece-os de virtudes. Derrama sobre nós o dom da misericórdia, para que obtenhamos o perdão de nossos pecados. Ajuda-nos a viver de modo a merecer a glória e a felicidade do céu. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        }
+                         {
+                            title: "Decimo dia",
+                            content: `<h3>Décimo dia</h3><hr>
+                          <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Eu sou o Pão da Vida: aquele que vem a Mim não terá fome, e aquele que crê em Mim jamais terá sede” (Jo 6,35).</h4>
+                                <h4>Palavra do Santo: “No altar, sob as aparências de pão e de vinho, está presente o próprio Jesus, vivo e glorioso, revestido daquela carne humana com que outrora Ele se ofereceu e, ainda hoje, continua se oferecendo todos os dias como vítima ao divino Pai”.</h4>
+                                <p> Senhor Jesus Cristo, que na Eucaristia nos deixastes o memorial da Vossa Páscoa, concedei-nos a graça de que este mistério do Vosso Corpo e do Vosso Sangue realize a redenção e transforme a nossa vida numa comunhão sempre mais plena convosco e com os irmãos. Vós que viveis e reinais na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        }
+                         {
+                            title: "Decimo primeiro dia",
+                            content: `<h3>Décimo primeiro dia</h3><hr>
+                          <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Quem não toma a sua cruz e não me segue não é digno de Mim” (Mt 10,38).</h4>
+                                <h4>Palavra do Santo: “O cristão deve apoiar-se na Cruz de Cristo, como o peregrino se apoia no bastão quando empreende uma longa viagem. Dirijamos nossos olhares a Jesus, nosso Senhor, pregado na Cruz da Salvação”.</h4>
+                                <p> Senhor, o vosso amor se manifesta de infinitos modos, mas o maior gesto de amor ficou selado na Cruz redentora de Vosso Filho. “Ninguém tem maior amor do que aquele que dá a vida pelos seus”. Senhor, a Cruz também foi assumida por Santo Antônio e anunciada como o grande sinal da Ressurreição. Dai-nos fé e coragem para tomá-la a cada dia e seguir-vos na doação pelos irmãos. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        }
+                        {
+                            title: "Decimo segundo dia",
+                            content: `<h3>Décimo segundo dia</h3><hr>
+                          <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Vós sois o sal da terra. Vós sois a luz do mundo. Que a vossa luz brilhe diante dos homens para que eles vejam as boas obras e louvem o Pai que está no céu” (Mt 5, 13-16).</h4>
+                                <h4>Palavra do Santo: “O fiel cristão, iluminado pelo resplendor de Cristo, deve emitir centelhas de palavras e exemplos para, com eles, inflamar o próximo”.</h4>
+                                <p> Senhor, Vós nos criastes sem nós, mas sem nós não nos salvareis. Como aconteceu com Santo Antônio, fazei com que entendamos a nossa missão neste mundo junto a nossa família e a nossa comunidade. Que ninguém de nós passe por este mundo na indiferença e na omissão. Com vossa ajuda e a proteção de Santo Antônio, possamos produzir frutos de justiça e paz, de fraternidade e amor, em Cristo, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        }
+                        {
+                            title: "Decimo terceiro dia",
+                            content: `<h3>Décimo terceiro dia</h3><hr>
+                          <h4> Oração para todos os dias </h4>
+                                <p>Meu querido Santo Antônio, santo dos mais carinhosos, o vosso ardente amor a Deus, as vossas sublimes virtudes e grande caridade para com o próximo, vos mereceram durante a vida o poder de fazer milagres espantosos. Nada vos era impossível, senão deixar de sentir compaixão pelos que necessitavam da vossa eficaz intercessão. A vós recorremos e vos imploramos que nos obtenhais a graça especial que, neste momento, vos pedimos. Ó bondoso e santo taumaturgo, cujo coração estava sempre cheio de simpatia pelos homens, segredai as nossas preces ao Menino Jesus, que tanto gostava de repousar nos vossos braços. Uma palavra vossa e obteremos as graças que pedimos.</p>
+                                <h4>Palavra de Deus: “Não se perturbe o vosso coração. Credes em Deus; crede também em mim. Na casa de meu Pai, há muitas moradas. Se não fosse assim, eu vos teria dito; pois Eu vou preparar-vos um lugar” (Jo 14,1-2)</h4>
+                                <h4>Palavra do Santo: “Então, teus olhos serão realmente saciados, porque verás aquele que tudo vê. Então, tua alma será realmente uma rainha, ela que agora é uma escrava aqui no exílio; teu corpo ficará repleto de felicidade e tua alma será glorificada. Teu coração dilatar-se-á numa alegria indescritível”.</h4>
+                                <p> Senhor, Deus da vida, Vós nos criastes para Vós e o nosso coração estará inquieto até que em Vós não repouse. Concedei-nos a graça de caminhar decididos rumo à Pátria celeste para a qual nos dirigimos, sem esquecer o bem que nos cabe realizar nesta vida para obtermos a vida eterna. Por Nosso Senhor Jesus Cristo, Vosso Filho, na unidade do Espírito Santo. Amém!</p>
+                                <h4> Rezar:</h4>
+                                <li>Pai-nosso
+                                Ave-Maria
+                                Glória ao Pai</li>`
+                        }
+                    ],
+
+        // Dados da novena de Nossa Senhora da Guia
+        const novenaData = {
+            title: "Novena de Nossa Senhora da Guia",
+            days: [
+                {
+                    title: "Primeiro dia",
+                    content: `
+                        <h3>Primeiro dia</h3>
+                        <hr>
+                        <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Por que nós queremos ver Jesus? Porque todo o mundo fala dele há tantos séculos, para conhecer sua vida, conhecer suas obras, vos amar cada vez mais, segui-lo mais de perto, descobri-lo no rosto de nossos irmãos sempre pelas mãos de Maria, Nossa Senhora da Guia!” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>
+                    `
+                },
+                {
+                    title: "Segundo dia",
+                    content: `
+                        <h3>Segundo dia</h3>
+                        <hr>
+                       <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>"Ontem, refletimos sobre nosso desejo sincero de ver (e conhecer) Jesus. Aqueles estrangeiros do Evangelho, pediram aos apóstolos que os acompanhassem. Nós também não queremos ir sozinhas. Nossa melhor companheira é sua própria mãe, Nossa Senhora da Guia. Porque ela sabe o caminho, melhor do que ninguém. Além do mais, é sua mãe. As mães conhecem de cor o coração dos seus filhos. Ela é a estrela guia. ‘Olha para a estrela, invoca a Maria’, exclamava São Bernardo. Os carreiros não podem dispensar o guia (nem que seja um menino) para guiar os bois. Os alpinistas precisam de um guia para chegar ao topo da montanha. Precisamos de Maria para nos guiar no caminho do céu e da felicidade. Os filhos são o reflexo da mãe. Se queremos conhecer Jesus, olhemos para sua mãe.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>
+                    `
+                },
+                {
+                    title: "Terceiro dia",
+                    content: `
+                        <h3>Terceiro dia</h3>
+                        <hr>
+                        <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Ainda existe o costume de, no início do terço, dirigir a Nossa Senhora estas invocações que resumem o tema de hoje: ‘Salve ó Virgem, filha de Deus Pai! Salve ó Virgem, mãe de Deus Filho! Salve ó Virgem, esposa do divino Espírito Santo!’. Quem olha para o grupo escultóreo do divino Pai Eterno, deve ter reparado que lá se vêem as três pessoas da Santíssima Trindade coroando Nossa Senhora. Este gesto da divina Trindade reflete profundamente o quanto é amada por elas, o quanto reconhecem sua doação e generosidade. O Pai ‘caprichou’ ao criar esta jovem. O Filho a preferiu como mãe. O Espírito Santo fez dela o seu sacrário. Por isso se diz que Maria está dentro do coração da Trindade, como uma joia em seu relicário. Nem por isso ela deixa de olhar para nós, de interessar-se pelos nossos problemas e nos guiar até Jesus.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>
+                    `
+                },
+                // Adicione os demais dias aqui (do quarto ao nono dia)
+                {
+                    title: "Quarto dia",
+                    content: `<h3>Quarto dia</h3><hr>
+                     <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Se queremos ver Jesus, olhemos para aquela que o gerou, amamentou, educou e acompanhou, embora discretamente, em suas caminhadas missionárias. Até a cruz. ‘Eis aí teu Filho…’. É chamada ‘mãe da Igreja’ pelo Concílio Vaticano II. Mãe da Igreja porque gerou o fundador da nossa Igreja. Mãe da Igreja porque recolheu os primeiros vagidos da Igreja nascente. Mãe da Igreja porque ensinou a jovem Igreja a caminhar nos passos de Jesus. Mãe da Igreja porque continua acompanhando a Igreja ao longo de sua longa história de lutas, desafios e vitórias. Auxílio dos cristãos, rogai por nós!” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>`
+                },
+                {
+                    title: "Quinto dia",
+                    content: `<h3>Quinto dia</h3><hr>
+                   <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Esta é uma das invocações dirigidas a Nossa Senhora na sua ladainha. Os madrugadores já viram no céu, antes do sol nascer, uma estrela muito branca, brilhado no horizonte. Ela anuncia o dia que vai nascer. É a estrela da manhã. Ao nascer, Maria menina foi a estrela que veio anunciar a chegada de Cristo, o sol divino. Foi a aurora luminosa precedendo o dia da salvação. Foi a flor que se abriu para gerar o fruto bendito, Jesus Salvador. Se Jesus é o sol ardente, Maria é a lua de luz suave, alumiando nossas noites, acalentando nossos sonhos. Os navegadores da antiguidade guiavam-se nos mares pelas estrelas. Nos portos brilhava o farol para que o barco acertasse o rumo do porto, e não batesse contra os escolhos. Maria continua sendo essa estrela, e esse farol em nossa vida. São Bernardo pedia aos seus ouvintes temerosos: ‘Olhai para a estrela, invocai Maria’.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>`
+                },
+                {
+                    title: "Sexto dia",
+                    content: `<h3>Sexto dia</h3><hr>
+                    <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Esta invocação da ladainha é uma das mais confortadoras e animadoras. Quando o filho apronta uma travessura ou leva um ‘pito’, corre para os braços da mãe. Ela é quem apara os golpes. Aparta as briguinhas domésticas. Enxuga as lágrimas. Chega mesmo a esconder o filho perseguido para não sofrer represálias. Na vida dos santos e de todos nós, aparecem muitos casos de pessoas afastadas de Deus que, através de Nossa Senhora reconciliaram-se com Deus. Quantas pessoas, embora mergulhadas no erro, mantiveram alguma devoção sincera para com Nossa Senhora (as três Ave-Marias diárias, por exemplo) e acabaram se convertendo. Por mais errados que nos sintamos, agarremos firmes a mão de Nossa Senhora. Ela vai puxar-nos para fora do atoleiro, da fossa, da depressão e do erro.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>`
+                },
+                },
+                {
+                    title: "Sétimo dia",
+                    content: `<h3>Sétimo dia</h3><hr>
+                    <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Outra invocação da ladainha que nos conforta nos sofrimentos da vida. Estamos no século das depressões, das angústias e das tensões, das incertezas pelo dia de amanhã (guerras, fome, pobreza, violências…). Maria nos acolhe em todas as encruzilhadas da vida. Ela é o travesseiro para descansar nossa cabeça dorida. É o ombro amigo, é o colo materno, é o lenço que enxuga nossas lagrimas. É a lâmpada que nunca se apaga. É o bálsamo que suaviza nossas dores. É o ninho macio que nos aquece. É o para-raio da justiça divina. É a estrela que ilumina os nossos passos. É o refrigério no calor da luta contra o mal. É a defesa dos fracos, dos oprimidos e dos excluídos. Sob a vossa proteção nos refugiamos, santa mãe de Deus. Não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos de todos os perigos, ó Virgem gloriosa e bendita, Senhora nossa, medianeira nossa, advogada nossa.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>`
+                },
+                },
+                {
+                    title: "Oitavo dia",
+                    content: `<h3>Oitavo dia</h3><hr>
+                   <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Será que Nossa Senhora foi uma mulher forte e corajosa como nossas heroínas Margarida Morais e outras que lutaram em defesa dos marginalizados, promovendo a justiça e a fraternidade? ‘Não!’; pode alguém responder. Segundo os Evangelhos, Maria foi uma simples dona de casa, sempre quieta e acomodada. Respondemos: ‘os filhos são o espelho dos pais, especialmente da mãe com quem partilham mais o viver cotidiano.’ Nesse caso temos que ver como Jesus agia, para sabermos como foi sua mãe. Foi misericordioso com os pecadores e os pobres, mas duro com os inimigos do povo. De tanto enfrentar os poderosos e defender os fracos, morreu pregado numa cruz. Com quem Jesus aprendeu a ter tanta ousadia e tanta coragem profética, a não ser com sua mãe? Ela já dissera no ‘Magnificat’ que Deus derruba os poderosos de seus tronos e exalta os humildes. Portanto, se Jesus foi um defensor tão forte da justiça, é porque se espelhou na sua mãe.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>`
+                },
+                {
+                    title: "Nono dia",
+                    content: `<h3>Nono dia</h3><hr>
+                    <h4>Oração a Nossa Senhora da Guia</h4>
+                        <p>“A corte celestial perpetuamente canta vossos louvores, ó rainha dos anjos e dos santos, soberana, clemente e misericordiosa. Sois o refúgio dos pecadores; por isso venho, contrito, pedir vossa intercessão junto ao vosso Filho, Nosso Senhor Jesus Cristo, perdão par os meus pecados, a graça de evitar os maus caminhos, que levam à perdição. Suplico-vos, Senhora, vosso auxílio, na existência, vossa proteção em minhas atividades, vosso amparo em meus negócios, o favor de me abrir os olhos, a inteligência, a fim de que compreenda onde está a minha salvação, quais os recursos de que me servir, para não ser malsucedido. Afastai de mim os inimigos, os desonestos, os homens sem fé e sem caridade. Concedei-me boa disposição de alma e de corpo, para que possa dirigir meus interesses para que eu jamais recuse um auxílio aos que necessitam de pão e de socorro material ou espiritual. Dai-me paciência, perseverança, destemor, diante dos obstáculos. Dai-me, Senhora da Guia, vosso amparo. Assim seja. Mãe Imaculada, rogai por nós. Mãe amável, rogai por nós. Mãe admirável, rogai por nós.” (Reze três Pais-Nossos, três Ave-Marias e uma Salve-Rainha)</p>
+                        <h4> Reflexão </h4>
+                        <p>“Por que Nossa Senhora é chamada ‘porta do céu’ na Ladainha? Alguns motivos, entre outros: Deus Pai confia tanto em sua filha predileta que lhe entregou, por assim dizer, a porta do céu, isto é, todo o poder que uma criatura pode ter. Usando dessa confiança, mas não abusando, Maria exerce largamente sua misericórdia, fazendo entrar no céu muitos daqueles que nós condenamos aqui na Terra. Estando na porta e sendo a porta, quer ser a primeira a dar as boas vindas aos seus filhos, regenerados pelo sangue de Jesus. Estando na porta e sendo a mesma porta, esta nunca se fecha para dar a todos a última chance do arrependimento e do perdão. Sendo a porta do céu, tudo o que recebemos de Deus, passa por suas mãos. E todos os pedidos que fazemos, também passam pelas suas mãos. Por isso, é chamada Medianeira de Todas as Graças. Ofício Mariano termina assim: ‘Humildes oferecemos a vós Virgem estas orações porque em nossa guia vades vós adiante. E na agonia vós nos animeis, ó doce Maria. Amém!’.” (Rezar um terço)</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>“Senhor Deus, concedei a vossas servas, nós vo-lo pedimos, possamos gozar da saúde da alma e do corpo e, pela gloriosa intercessão da bem-aventurada Virgem Maria, Nossa Senhora da Guia sejamos livres da tristeza presente e alcancemos as eternas alegrias. Por Cristo Nosso Senhor.”</p>``
+                }
+
+                 // Dados da novena de São José
+        const novenaData = {
+            title: "Novena de São José",
+            days: [
+                {
+                    title: "Primeiro dia",
+                    content: `
+                        <h3>Primeiro dia</h3>
+                        <hr>
+                        <p>Dou graças à Santíssima Trindade, Santíssimo São José, pelos muitos privilégios, méritos e virtudes com que vos enriqueceu e, principalmente, pelo grande e singularíssimo mérito a poucos concedido de ter sido santificado no ventre de vossa mãe e confirmado em graça. Que alegria para vosso coração ver-vos livre do pecado, que é a única coisa que desagrada a Deus Filho, que vos chamava de pai! Que graças destes à Trindade Beatífica por esse tão assinalado privilégio! Eu vos felicito, com todo o meu coração, pela inocência incomparável que tivestes desde antes de nascer e pela graça a amizade particular com que o mesmo Deus vos distinguiu. Por esse privilégio e pela grande alegria que Ele vos causou, suplico-vos, ó meu querido pai, que me alcanceis de Deus um grande ódio ao pecado, grande amor às virtudes e à minha salvação eterna. E como creio que a graça que desejo conseguir nesta novena será benéfica à minha salvação, tenho inteira confiança de que a alcançareis por vossa poderosíssima intercessão; todavia, se minha oração não for bem dirigida, endireitai-a e rogai ao boníssimo Deus por mim. Amém</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>
+                    `
+                },
+                {
+                    title: "Segundo dia",
+                    content: `
+                        <h3>Segundo dia</h3>
+                        <hr>
+                       <p>Que felicidade a vossa, meu glorioso protetor, serdes escolhido milagrosamente para esposo da Imaculada Maria! Alegro-me convosco pela satisfação imensa que experimentastes, naquele dia feliz, quando associastes vossa sorte à da Mãe de Jesus Cristo. Que admiração vos teriam os santos anjos, por serdes o sustentáculo da Mãe do Verbo encarnado e, por esse mesmo motivo, também protetor do Filho de Deus! Uno meus louvores aos que, nesse dia, vos dariam os anjos do céu e, de todo o meu coração, vos felicito por vos ter sido dada de presente a Rainha dos Anjos, e pelo zelo que se dedicou a vosso serviço. Que transbordante felicidade! Que maravilha terdes por companheira aquela que trouxe o Filho de Deus em Seu seio sagrado! Que felicidade terdes, para vosso consolo nas penas, a Consoladora dos aflitos, para conselheira nas dificuldades a sapientíssima Mãe de Jesus Cristo e para modelo nas virtudes, aquela que é o espelho sem mancha, a Majestade Divina e a imagem da bondade de Deus! Por esse favor e felicidade tão grandes, peço-vos, poderosíssimo José, a amizade e a graça de Deus, a proteção e o amparo constantes de Maria Santíssima. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>
+                    `
+                    `
+                },
+                {
+                    title: "Terceiro dia",
+                    content: `
+                        <h3>Terceiro dia</h3>
+                        <hr>
+                        <p>Que pena tão amarga devíeis ter sentido em vosso coração, José gloriosíssimo, quando, em vossa humildade, julgastes dever separar-vos de vossa esposa Maria! Separar-vos de Maria, que tanto amáveis e que correspondia a vosso amor com amor puro e sincero. Confraternizo-me convosco por aqueles momentos de sofrimento e por essa amarga provação que o Senhor vos permitiu! Por caridade, ficastes ao lado da Mãe do Unigênito Filho de Deus. Maria vos pertenceu e amou sempre no amor de Deus. Em Seu infinito poder, Deus fez nela maravilhas de Seu Divino Amor. Fostes a maior testemunha das grandiosidades operadas em Maria. Ela é o jardim de Deus e o paraíso onde o Filho tem seu receio, e vós José, fostes o anjo da guarda desse jardim, o depositário desse eterno tesouro. São José, aceitai sinceras felicitações pela parte ativa que Deus vos concedeu o mistério da Encarnação, e pela sujeição de Jesus e de Sua Santíssima Mãe às vossas ordens. Por essa grande alegria e também pelos méritos da tristeza que a precedeu, suplico-vos, meu pai querido, que me alcanceis de Deus o conhecimento de Jesus Cristo e a graça de conservar uma fé tão viva em todos os seus mistérios, que esteja pronto a antes morrer que duvidar deles; alcançai-me, outrossim, a graça que, nesta novena, pretendo conseguir, se for para maior glória de Deus e bem de minha alma. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>
+                    `
+                },
+                // Adicione os demais dias aqui (do quarto ao nono dia)
+                {
+                    title: "Quarto dia",
+                    content: `<h3>Quarto dia</h3><hr>
+                     <p>Esposo castíssimo da Mãe do Unigênito Filho de Deus, uno-me a vós na tristeza que experimentastes em Belém, quando lá chegando, depois de penosa viagem, vistes vossa venerada esposa Maria e o Salvador do mundo, que ela levava em suas entranhas, desconhecidos e repelidos de todas as casas e pousadas. Ó meu querido José, como conhecestes então que o mundo não é amigo de Cristo, e que é impossível servir juntamente dois senhores tão inimigos e contrários! Dai-me a Jesus, que tanta alegria vos causou em Seu nascimento. As vozes dos anjos dizendo “paz na terra aos homens de boa vontade” são principalmente dirigidas a vós. Aceitai meus louvores pelo muito amor que Jesus vos manifestou, escolhendo-vos para Seu pai nutrício e para seu poderoso defensor e amparo. Permiti-me, gloriosíssimo e poderosíssimo santo, chegar aonde vós estais, perto de Jesus, contemplar Sua santidade divina e esplendor. Pedi a Jesus que Ele me dê as graças recebidas pelos pastores e reis que foram adorá-Lo no presépio; pedi-Lhe também as graças que desejo conseguir nesta novena, se forem para maior glória de Deus e salvação de minha alma. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                },
+                {
+                    title: "Quinto dia",
+                    content: `<h3>Quinto dia</h3><hr>
+                        <p>Que grande dor sofrestes, nosso querido São José, quando vistes derramar-se o preciosíssimo Sangue de Cristo na circuncisão! Por que teria, esse infante divino, de sofrer assim, poucos dias depois de ter nascido? Ah! Sendo Jesus a perfeição em pessoa, certamente que foi pelos nossos pecados esse padecer. São José, dai-me a conhecer o preço do Sangue de Jesus para que nunca deixe perder a menor gota; e que esse sangue, caindo abundantemente sobre minha alma, lave-me e purifique inteiramente. Permiti São José, que, para eu conseguir graça tão importante, aproxime-me mais de vós para ouvir atento e obedecer aos ensinamentos do Divino Mestre e receber as bênçãos e graças que dele emanam e que, por bondade divina, passam por vossas sagradas mãos. Vossas mãos sagradas amparam Jesus, o Salvador do mundo, que tira os pecados dos homens! São José, que alegria a vossa, quando destes ao Salvador o nome de Jesus, sabendo que esse nome, a própria felicidade, é a chave que nos abre a porta do céu! Adorador de Cristo, consiga que ele seja para mim Jesus, isto é, meu salvador nesta vida e na eterna. Pelo nome adorável, Jesus, peço-vos também as graças que desejo alcançar nesta novena, se forem para maior glória de Deus e para o bem de minha alma. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                },
+                {
+                    title: "Sexto dia",
+                    content: `<h3>Sexto dia</h3><hr>
+                    <p>Ó meu boníssimo São José, protetor e amparo dos desvalidos, por aquela alegria que experimentou o vosso coração, ouvindo os louvores que os doutores da lei fazem ao Cristo Menino, peço-vos que não vos esqueçais de mim, fazei que Jesus, meu Salvador, seja sempre para mim ocasião de ressurreição. Confraternizo-me convosco, pacienciosíssimo José, pela ferida que em vosso coração fizeram as palavras do Santo Simeão, com que anunciara a Maria que uma espada de dor havia de atravessar Seu delicado e amorosíssimo coração. Em tão tremenda ocasião para Maria, vós nem poderíeis remediar essas dores, nem ao menos ser testemunha de tão terrível padecer, para consolar vossa esposa com vossa presença humana na Paixão de Cristo! Eu, sim, posso e devo, com minha vida e bons costumes, consolar a Maria, porque culpado por meus pecados, na morte de Jesus e nas dores de Maria, quero e devo evitar e reparar esses pecados. Ajudai, José poderosíssimo, minha pobreza espiritual e poucas forças, alcançando-me de Nosso Senhor a graça de nunca ser, por minha culpa, causa das penas de Jesus e das dores de Maria. Alcançai-me também a graça que desejo conseguir rezando esta novena, se for para maior glória de Deus e salvação de minha alma. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                },
+                },
+                {
+                    title: "Sétimo dia",
+                    content: `<h3>Sétimo dia</h3><hr>
+                        <p>São José, permiti que, em espírito, eu vos acompanhe na viagem ao Egito para admirar vossos sacrifícios e imitar vossas virtudes. Tudo fizestes para defender Jesus de tantos perigos, sobretudo da morte. Que dor tão grande foi para vosso coração amante ver sofrer Jesus e Maria! Quanta sede devem ter sofrido no deserto os três peregrinos santíssimos! Peço-vos humildemente que tireis de mim a sede dos prazeres mundanos e dai-me a fome e a sede de todas as virtudes, principalmente a humildade, a paciência, a mortificação que a minha alma deseja ardentemente possuir. Entristeçam-me as coisas que vos entristecem, amável São José, e saiba eu alegrar-me com as que vos causam alegria. Experimente minha alma, conservando-se na graça de Deus, a mesma alegria que experimentou vosso delicado coração, quando, afinal, depois dos transtornos de uma perigosa viagem por ermos desertos, vistes Jesus a salvo e Maria vossa amantíssima esposa segura no novo lar. Assim como vos alegrastes com a queda dos ídolos do Egito, alegra-se meu coração com a queda dos ídolos das afeições desregradas e das paixões desordenadas, de modo que, em tudo e por tudo, agrade a Jesus, à Santíssima Mãe e a vós, meu amável José, que tanto gozais na glória de Deus. Alcançai-me também a graça que desejo conseguir nesta novena, se for para maior glória de Deus. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                },
+                },
+                {
+                    title: "Oitavo dia",
+                    content: `<h3>Oitavo dia</h3><hr>
+                   <p>Confraternizo-me convosco, terníssimo José, por causa das privações a que vistes sujeita vossa amada família, na terra de peregrinação, e pelo mesmo desterro tão meritório, sobretudo para a Mãe do Filho de Deus. Uno minhas lágrimas às que derramastes, em vosso coração, pela dureza do exílio e por tudo que faltou a vós, a Maria e a Jesus, no Egito. Vossa família, que é a família de Deus, tão paciente, e eu me queixo de qualquer pequena e insignificante mortificação, ainda que necessária! Ó meu querido José, pela alegria imensa que inundou vosso coração quando Jesus, pela primeira vez, deu-vos o doce nome de pai, e pela sujeição com que, pela primeira vez, vos prestou a homenagem de sua obediência, suplico-vos que me ensineis a obedecer aos meus superiores e a sofrer, com paciência e resignação, as provas que a Divina Providência se dignar enviar-me, para purificar-me de meus pecados ou para aumentar meus méritos. Alcançai-me também, pela alegria com que voltastes do exílio para morar em Nazaré, a graça com que tanta humildade vos peço nesta novena, se não for em prejuízo de minha salvação. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                },
+                {
+                    title: "Nono dia",
+                    content: `<h3>Nono dia</h3><hr>
+                    <p>Ó José, chamado por Jesus com o nome de pai, que dor e tormento indizível seria para vosso coração amorosíssimo ter perdido Jesus, com o qual estavam todas as afeições de vossa vida! Que grande aflição sentistes por não ter encontrado o Menino Jesus entre parentes e conhecidos e por ninguém ter dado notícias d’Ele. Onde estaria Jesus? Como poderíeis viver se Ele era a vossa alegria de viver? Vós perdestes a Jesus, sem culpa vossa, mas eu perdi-O muitas vezes por culpa própria, por causa de minha malícia e de meus pecados. Fazei-me conhecer a Jesus e procurá-Lo com perseverança, ensina-me a obedecê-Lo, ensina-me a adorá-Lo custe o que custar. Consiga-me a graça de que, de hoje em diante, nunca mais eu o perca pelo pecado e que se por infelicidade eu venha a perdê-Lo, nunca tenha sossego até que o encontre novamente pela divina graça. Peço-vos esta graça, pela alegria inefável que experimentastes achando a Jesus no templo, ensinando, como Mestre Divino, aos doutores da lei e causando-lhes encanto e admiração com Suas perguntas e respostas. Intercedei para que eu esteja sempre em união com Jesus e Sua santa Igreja. Consegui que Jesus esteja sempre em meu coração, com Sua divina caridade, e que, no futuro, eu possa gozar de Sua visão e amizade no céu para sempre. Alcançai-me também as graças que vos tenho pedido, todos os dias, durante a novena. Tenho confiança de que, tudo que vos pedi, irei receber do amor de Deus, por vosso intermédio. De agora em diante, com a graça divina, serei divulgador do poder que o Misericordioso Deus vos concede. Amém.</p>
+                        <h4> Oração para todos os dias </h4>
+                        <p>Lembrai- vos, ó puríssimo Esposo da Virgem Maria, ó meu doce Protetor São José, que jamais se ouviu dizer que alguém tivesse invocado vossa proteção, implorando vosso socorro e não fosse por vós consolado.
+                            Com grande confiança, venho a vossa presença recomendar-me fervorosamente a vós. Não desprezeis as minhas súplicas, ó pai adotivo do Redentor, mas dignai-vos acolhê-la piedosamente. Assim seja.
+                           José, filho de Davi, não temas receber Maria, vossa Esposa Santíssima, em vossa companhia, porque o que ela leva em suas puríssimas entranhas é obra do Espírito Santo.
+                          Rogai por nós, José santíssimo.Para que sejamos dignos das promessas de Cristo.
+                            Oremos: Ó Jesus, que por uma inefável providência, dignastes-Vos escolher o bem-aventurado esposo de Vossa Mãe Santíssima; concedei-nos que aquele mesmo que veneramos como protetor, mereçamos tê-lo no céu por nosso intercessor. Vós que viveis e reinais por todos os séculos dos séculos. Amém.
+                            Pede-se agora a graça que necessita conseguir.
+                            Para melhor alcançar as graças pedidas, rezaremos sete Pais-Nossos, sete Ave-Marias e sete Glórias ao Pai em honra das alegrias e dores do glorioso patriarca.</p>`
+                }
+            ],
+
+        // Gerar navegação de dias
+        const daysNavigation = document.getElementById('daysNavigation');
+        novenaData.days.forEach((day, index) => {
+            const button = document.createElement('button');
+            button.className = 'btn btn-outline-primary m-1';
+            button.textContent = `Dia ${index + 1}`;
+            button.addEventListener('click', () => loadDayContent(index));
+            daysNavigation.appendChild(button);
+        });
+
+        // Carregar conteúdo do dia
+        function loadDayContent(dayIndex) {
+            const novenaContent = document.getElementById('novenaContent');
+            const day = novenaData.days[dayIndex];
+
+            // Destacar o botão do dia selecionado
+            document.querySelectorAll('#daysNavigation button').forEach((btn, idx) => {
+                if (idx === dayIndex) {
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-primary');
+                } else {
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-outline-primary');
+                }
+            });
+
+            novenaContent.innerHTML = `
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">${day.title}</h4>
+                    </div>
+                    <div class="card-body">
+                        ${day.content}
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Orações da Novena</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="prayersAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#prayerMedal">
+                                        Oração da Medalha de São Bento
+                                    </button>
+                                </h2>
+                                <div id="prayerMedal" class="accordion-collapse collapse show" data-bs-parent="#prayersAccordion">
+                                    <div class="accordion-body">
+                                        <p>${novenaData.prayers.medal}</p>
+                                        <button class="btn btn-sm btn-outline-secondary audio-btn" data-audio="https://assets.mixkit.co/sfx/preview/mixkit-bell-notification-933.mp3">
+                                            <i class="fas fa-volume-up"></i> Ouvir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prayerGrace">
+                                        Oração para Obter Qualquer Graça
+                                    </button>
+                                </h2>
+
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prayerLitany">
+                                        Ladainha de São Bento
+                                    </button>
+                                </h2>
+                                <div id="prayerLitany" class="accordion-collapse collapse" data-bs-parent="#prayersAccordion">
+                                    <div class="accordion-body">
+                                        <p>${novenaData.prayers.litany}</p>
+                                        <button class="btn btn-sm btn-outline-secondary audio-btn" data-audio="https://assets.mixkit.co/sfx/preview/mixkit-bell-notification-933.mp3">
+                                            <i class="fas fa-volume-up"></i> Ouvir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prayerConclusion">
+                                        Oração Conclusiva
+                                    </button>
+                                </h2>
+                                <div id="prayerConclusion" class="accordion-collapse collapse" data-bs-parent="#prayersAccordion">
+                                    <div class="accordion-body">
+                                        <p>${novenaData.prayers.conclusion}</p>
+                                        <button class="btn btn-sm btn-outline-secondary audio-btn" data-audio="https://assets.mixkit.co/sfx/preview/mixkit-bell-notification-933.mp3">
+                                            <i class="fas fa-volume-up"></i> Ouvir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Inicializar funcionalidades de áudio
+            initAudioButtons();
+        }
+
+        // Carregar o primeiro dia por padrão
+        loadDayContent(0);
+
+        // Modo escuro/claro
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+        }
+
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const isNowDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isNowDarkMode);
+
+            if (isNowDarkMode) {
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+            } else {
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Modo Escuro';
+            }
+        });
+
+        // Controle de tamanho de fonte
+        let fontSize = 1;
+        const prayerTexts = document.querySelectorAll('.prayer-text');
+
+        document.getElementById('fontSizeIncrease').addEventListener('click', function() {
+            if (fontSize < 1.5) {
+                fontSize += 0.1;
+                prayerTexts.forEach(text => {
+                    text.style.fontSize = `${fontSize}rem`;
+                });
+            }
+        });
+
+        document.getElementById('fontSizeDecrease').addEventListener('click', function() {
+            if (fontSize > 0.8) {
+                fontSize -= 0.1;
+                prayerTexts.forEach(text => {
+                    text.style.fontSize = `${fontSize}rem`;
+                });
+            }
+        });
+
+        // Sistema de áudio
+        function initAudioButtons() {
+            const audioButtons = document.querySelectorAll('.audio-btn');
+            const audioCache = new Map();
+
+            // Pré-carregar áudios
+            function preloadAudio(url) {
+                return new Promise((resolve, reject) => {
+                    if (audioCache.has(url)) {
+                        resolve(audioCache.get(url));
+                        return;
+                    }
+
+                    const audio = new Audio();
+                    audio.preload = 'auto';
+                    audio.addEventListener('canplaythrough', () => {
+                        audioCache.set(url, audio);
+                        resolve(audio);
+                    });
+                    audio.addEventListener('error', (e) => {
+                        reject(e);
+                    });
+                    audio.src = url;
+                    audio.load();
+                });
+            }
+
+            // Configurar botões de áudio
+            audioButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const audioUrl = this.getAttribute('data-audio');
+
+                    if (audioCache.has(audioUrl)) {
+                        const audio = audioCache.get(audioUrl);
+                        audio.currentTime = 0;
+                        audio.play().catch(e => console.log("Reprodução de som bloqueada:", e));
+                    } else {
+                        preloadAudio(audioUrl).then(audio => {
+                            audio.currentTime = 0;
+                            return audio.play();
+                        }).catch(e => {
+                            console.error("Erro ao carregar e reproduzir áudio:", e);
+                            alert("Não foi possível carregar o áudio. Verifique sua conexão.");
+                        });
+                    }
+                });
+            });
+        }
+
+        // Inicializar botões de áudio
+        initAudioButtons();
+    });
+</script>
+
+<style>
+    :root {
+        --primary-color: #FF8C00;
+        --secondary-color: #6f42c1;
+        --background-color: #f8f9fa;
+        --text-color: #212529;
+        --card-bg: #ffffff;
+    }
+
+    .dark-mode {
+        --background-color: #121212;
+        --text-color: #f8f9fa;
+        --card-bg: #1e1e1e;
+    }
+
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .novena-image {
+        max-width: 400px;
+        border: 10px solid #f8d7da;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .card {
+        background-color: var(--card-bg);
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 20px;
+        border-radius: 10px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-link {
+        color: var(--text-color);
+        border-radius: 5px;
+        margin: 0 2px;
+        transition: all 0.3s;
+    }
+
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background-color: #e67e00;
+        border-color: #e67e00;
+    }
+
+    .fade-in {
+        animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .audio-btn {
+        margin-top: 10px;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: rgba(255, 140, 0, 0.1);
+        color: var(--primary-color);
+    }
+</style>
+
+<!-- Incluir Font Awesome para ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}

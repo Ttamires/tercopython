@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid container">
+    <a class="navbar-brand" href="{{ url_for('main.home') }}">Nossa Senhora Aparecida</a>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link btn btn-primary" aria-current="page" href="{{ url_for('main.home') }} ">Início</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-primary" href="{{ url_for('main.terco') }}">Terço</a>  <!-- Note: altere para 'main.terco' -->
+        </li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-primary" href="{{ url_for('main.oracoes') }}">Orações</a>  <!-- Note: altere para 'main.contato' -->
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

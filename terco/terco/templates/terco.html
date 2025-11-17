@@ -1,0 +1,524 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-3 fade-in">
+    <!-- Cabeçalho com imagem e título -->
+    <div class="text-center mb-4">
+
+        <h1 class="display-4" style="color: #FF8C00; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Terço à Nossa Senhora Aparecida</h1>
+        <p class="lead">Reze conosco o terço dedicado à Nossa Senhora Aparecida, a padroeira do Brasil.</p>
+        <div class="btn-group mt-2" role="group">
+            <button id="darkModeToggle" class="btn btn-outline-secondary">
+                <i class="fas fa-moon"></i> Modo Escuro
+            </button>
+            <button id="fontSizeIncrease" class="btn btn-outline-secondary">
+                <i class="fas fa-text-height"></i> A+
+            </button>
+            <button id="fontSizeDecrease" class="btn btn-outline-secondary">
+                <i class="fas fa-text-height"></i> A-
+            </button>
+        </div>
+    </div>
+    <hr>
+
+
+    <!-- Navegação por abas -->
+    <ul class="nav nav-tabs mb-4" id="prayerTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="start-tab" data-bs-toggle="tab" data-bs-target="#start" type="button" role="tab">Início</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="creed-tab" data-bs-toggle="tab" data-bs-target="#creed" type="button" role="tab">Credo</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="ourfather-tab" data-bs-toggle="tab" data-bs-target="#ourfather" type="button" role="tab">Pai Nosso</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="avemaria-tab" data-bs-toggle="tab" data-bs-target="#avemaria" type="button" role="tab">Ave Maria</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="glory-tab" data-bs-toggle="tab" data-bs-target="#glory" type="button" role="tab">Glória</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="mysteries-tab" data-bs-toggle="tab" data-bs-target="#mysteries" type="button" role="tab">Mistérios</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="closing-tab" data-bs-toggle="tab" data-bs-target="#closing" type="button" role="tab">Encerramento</button>
+        </li>
+    </ul>
+
+    <!-- Conteúdo das abas -->
+    <div class="tab-content" id="prayerTabContent">
+        <!-- Início -->
+        <div class="tab-pane fade show active" id="start" role="tabpanel">
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Início</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Em nome do Pai, do Filho e do Espírito Santo. Amém.</p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Credo -->
+        <div class="tab-pane fade" id="creed" role="tabpanel">
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Credo</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Creio em Deus pai Todo poderoso Criador do céu e da terra E em Jesus Cristo Seu único filho Nosso Senhor Que foi concebido Pelo poder do Espírito Santo Nasceu da Virgem Maria Padeceu sob Pôncio Pilatos Foi crucificado, morto e sepultado Desceu à mansão dos mortos Ressuscitou ao terceiro dia Subiu aos céus E está sentado a direita de Deus Pai Todo poderoso De onde há de vir e julgar Os vivos e os mortos Creio no Espírito Santo E na Santa Igreja Católica Na comunhão dos santos Na remissão dos pecados Na ressurreição da carne E na vida eterna, Amém!</p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Pai Nosso -->
+        <div class="tab-pane fade" id="ourfather" role="tabpanel">
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Pai Nosso</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Pai Nosso, Que estais nos Céus, Santificado seja o vosso nome, Venha a nós o vosso reino, Seja feita a vossa vontade, Assim na terra, como no Céu. O pão nosso de cada dia nos dai hoje, Perdoai-nos as nossas ofensas, Assim como nós perdoamos A quem nos tem ofendido, E não nos deixeis cair em tentação, Mas livrai-nos do mal. Amém.</p>
+
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <h4><strong>Reze as 3 primeiras Ave-Marias</strong></h4>
+            </div>
+        </div>
+
+        <!-- Ave Maria -->
+        <div class="tab-pane fade" id="avemaria" role="tabpanel">
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Ave Maria</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Ave Maria, cheia de graça, O Senhor é convosco, Bendita sois vós entre as mulheres E bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, Rogai por nós pecadores, Agora e na hora da nossa morte. Amém</p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Glória -->
+        <div class="tab-pane fade" id="glory" role="tabpanel">
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Glória</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Glória ao Pai, ao Filho e o Espírito Santo. Como era no princípio, agora e sempre. Amém.</p>
+
+                </div>
+            </div>
+
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Ó Meu Jesus</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Ó Meus Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem. Amém.</p>
+
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <h4><strong>Reze as 5 dezenas do Terço</strong></h4>
+                <p class="mb-0">A cada dezena contempla-se um mistério seguido de 1 Pai Nosso e 10 Ave-Marias</p>
+            </div>
+        </div>
+
+        <!-- Mistérios -->
+        <div class="tab-pane fade" id="mysteries" role="tabpanel">
+            <div class="alert alert-info mb-4">
+                <p class="mb-0">Os mistérios dependem dos dias da semana, conforme a seguir:</p>
+            </div>
+
+            <!-- Navegação dos Mistérios -->
+            <ul class="nav nav-pills mb-4 justify-content-center" id="mysteriesTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="glorious-tab" data-bs-toggle="pill" data-bs-target="#glorious" type="button" role="tab">
+                        Mistérios Gloriosos<br><small>(Domingos e Quartas)</small>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="joyful-tab" data-bs-toggle="pill" data-bs-target="#joyful" type="button" role="tab">
+                        Mistérios Gozozos<br><small>(Segundas e Sábados)</small>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="sorrowful-tab" data-bs-toggle="pill" data-bs-target="#sorrowful" type="button" role="tab">
+                        Mistérios Dolorosos<br><small>(Terças e Sextas)</small>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="luminous-tab" data-bs-toggle="pill" data-bs-target="#luminous" type="button" role="tab">
+                        Mistérios Luminosos<br><small>(Quintas)</small>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="mysteriesTabContent">
+                <!-- Mistérios Gloriosos -->
+                <div class="tab-pane fade show active" id="glorious" role="tabpanel">
+                    <h2 class="text-center mb-4"><strong>Mistérios Gloriosos (Domingos e Quartas)</strong></h2>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-1 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Ressurreição de Cristo Nosso Senhor</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-2 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Ascensão de Nosso Senhor ao Céu</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-3 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Vinda do Espírito Santo</b> sobre os Apóstolos reunidos com Maria Santíssima no Cenáculo em Jerusalém</p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-4 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Assunção de Nossa Senhora ao Céu</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-5 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Coroação de Nossa Senhora ao Céu</b> como Rainha de todos os anjos e santos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mistérios Gozozos -->
+                <div class="tab-pane fade" id="joyful" role="tabpanel">
+                    <h2 class="text-center mb-4"><strong>Mistérios Gozozos (Segundas e Sábados)</strong></h2>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-1 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Anunciação do Arcanjo São Gabriel à Nossa Senhora</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-2 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Visitação de Nossa Senhora à sua prima Santa Isabel</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-3 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos o <b>Nascimento do Menino Jesus em Belém</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-4 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Apresentação do Menino Jesus no Templo e a Purificação de Nossa Senhora</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-5 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Perda e o Encontro do Menino Jesus no templo</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mistérios Dolorosos -->
+                <div class="tab-pane fade" id="sorrowful" role="tabpanel">
+                    <h2 class="text-center mb-4"><strong>Mistérios Dolorosos (Terças e Sextas)</strong></h2>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-1 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Agonia de Cristo Nosso Senhor, quando suou sangue no Horto</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-2 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Flagelação de Jesus Cristo atado à coluna</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-3 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Coroação de espinho de Nosso Senhor</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-4 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Jesus Cristo carregando a Cruz para o Calvário</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-5 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Crucificação e morte de Nosso Senhor Jesus Cristo</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mistérios Luminosos -->
+                <div class="tab-pane fade" id="luminous" role="tabpanel">
+                    <h2 class="text-center mb-4"><strong>Mistérios Luminosos (Quintas)</strong></h2>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-1 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos o <b>Batismo de Jesus no rio Jordão</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-2 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Auto-revelação de Jesus nas Bodas de Caná</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-3 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos o <b>Anúncio do Reino de Deus</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-4 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Transfiguração de Jesus</b></p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5><i class="fas fa-5 me-2"></i> Mistério</h5>
+                            <p class="mb-0">Contemplemos a <b>Instituição da Eucaristia</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Encerramento -->
+        <div class="tab-pane fade" id="closing" role="tabpanel">
+            <div class="alert alert-info mb-4">
+                <p class="mb-0">Ao final de cada dezena do terço reze a Oração do Glória ao Pai seguida da Oração Ó Meu Jesus.</p>
+                <p class="mb-0">No final das 5 dezenas reze a Oração de Agradecimento do Terço</p>
+            </div>
+
+            <div class="prayer-card card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title"><i class="fas fa-cross me-2"></i><strong>Oração de Agradecimento do Terço</strong></h3>
+                    <hr>
+                    <p class="prayer-text">Infinitas graças vos damos, Soberana Rainha, Pelos benefícios que todos os dias Recebemos de vossa mão liberais. Dignai-vos, agora e para sempre, Tomar-nos debaixo do vosso poderoso amparo E para mais vos obrigar Vos saudamos com uma Salve Rainha:</p>
+
+                    <p class="prayer-text">Salve Rainha, Mãe de Misericórdia, Vida, doçura, esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; A vós suspiramos gemendo e chorando Neste vale de lágrimas. Eia, pois, advogada nossa Esses vossos olhos misericordiosos a nós volvei, E depois deste desterro nos mostrai a Jesus, Bendito fruto do vosso ventre, Ó Clemente, ó Piedosa, ó Doce, Sempre Virgem Maria.</p>
+
+                    <p class="prayer-text">V. Rogai por nós, Santa Mãe de Deus,<br>
+                    R. Para que sejamos dignos das promessas de Cristo. Amém.</p>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript para funcionalidades -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Contador de orações
+        let prayerCount = 0;
+        const counterElement = document.getElementById('prayerCounter');
+        const prayerSound = document.getElementById('prayerSound');
+
+        document.getElementById('increaseCounter').addEventListener('click', function() {
+            prayerCount++;
+            counterElement.textContent = prayerCount;
+            prayerSound.play();
+        });
+
+        document.getElementById('decreaseCounter').addEventListener('click', function() {
+            if (prayerCount > 0) {
+                prayerCount--;
+                counterElement.textContent = prayerCount;
+            }
+        });
+
+        document.getElementById('resetCounter').addEventListener('click', function() {
+            prayerCount = 0;
+            counterElement.textContent = prayerCount;
+        });
+
+        // Modo escuro/claro
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+        }
+
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const isNowDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isNowDarkMode);
+
+            if (isNowDarkMode) {
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+            } else {
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Modo Escuro';
+            }
+        });
+
+        // Controle de tamanho de fonte
+        let fontSize = 1;
+        const prayerTexts = document.querySelectorAll('.prayer-text');
+
+        document.getElementById('fontSizeIncrease').addEventListener('click', function() {
+            if (fontSize < 1.5) {
+                fontSize += 0.1;
+                prayerTexts.forEach(text => {
+                    text.style.fontSize = `${fontSize}rem`;
+                });
+            }
+        });
+
+        document.getElementById('fontSizeDecrease').addEventListener('click', function() {
+            if (fontSize > 0.8) {
+                fontSize -= 0.1;
+                prayerTexts.forEach(text => {
+                    text.style.fontSize = `${fontSize}rem`;
+                });
+            }
+        });
+
+        // Reprodução de áudio
+        document.querySelectorAll('.play-audio').forEach(button => {
+            button.addEventListener('click', function() {
+                const audioUrl = this.getAttribute('data-audio');
+                const audio = new Audio(audioUrl);
+                audio.play();
+            });
+        });
+
+        // Destacar a oração atual
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('highlighted');
+
+                    // Atualizar a aba ativa baseada na visibilidade
+                    const tabId = entry.target.closest('.tab-pane').id;
+                    const correspondingTab = document.querySelector(`[data-bs-target="#${tabId}"]`);
+                    if (correspondingTab) {
+                        const tabInstance = new bootstrap.Tab(correspondingTab);
+                        tabInstance.show();
+                    }
+                } else {
+                    entry.target.classList.remove('highlighted');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.prayer-card').forEach(card => {
+            observer.observe(card);
+        });
+    });
+</script>
+
+<style>
+    :root {
+        --primary-color: #FF8C00;
+        --secondary-color: #6f42c1;
+        --background-color: #f8f9fa;
+        --text-color: #212529;
+        --card-bg: #ffffff;
+    }
+
+    .dark-mode {
+        --background-color: #121212;
+        --text-color: #f8f9fa;
+        --card-bg: #1e1e1e;
+    }
+
+    body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .card {
+        background-color: var(--card-bg);
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .prayer-card {
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .highlighted {
+        animation: highlight 2s ease;
+    }
+
+    @keyframes highlight {
+        0% { background-color: transparent; }
+        50% { background-color: rgba(255, 140, 0, 0.1); }
+        100% { background-color: transparent; }
+    }
+
+    .nav-link {
+        color: var(--text-color);
+    }
+
+    .nav-link.active {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+        background-color: #e67e00;
+        border-color: #e67e00;
+    }
+
+    .prayer-text {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        transition: font-size 0.3s;
+    }
+
+    .fade-in {
+        animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .sticky-top {
+        background-color: var(--card-bg);
+        border-radius: 0.375rem;
+    }
+</style>
+
+<!-- Incluir Font Awesome para ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<!-- Incluir Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

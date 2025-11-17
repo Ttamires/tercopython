@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-3">
+    <h1 style="color: blue">Nossa Senhora Aparecida</h1>
+    <h2 style="color: blue">Lugar de conexão com Deus</h2>
+    <hr>
+
+    <!-- Imagem de Nossa Senhora -->
+    <div class="text-center mt-4 fade-in">
+        <img src="{{ url_for('static', filename='images/nossa_senhora.png') }}"
+             alt="Nossa Senhora Aparecida"
+             class="img-fluid"
+             style="max-width: 400px;
+             border: 10px solid #f8d7da;
+             border-radius: 15px;
+             box-shadow: 0 0 20px rgba(0,0,0,0.1);">
+    </div>
+
+    <!-- Texto explicativo (opcional) -->
+    <div class="mt-4 text-center fade-in">
+        <p class="lead">"À vossa proteção recorremos, Santa Mãe de Deus."</p>
+        <p>Nossa Senhora da Conceição Aparecida, Padroeira do Brasil</p>
+    </div>
+</div>
+{% endblock %}

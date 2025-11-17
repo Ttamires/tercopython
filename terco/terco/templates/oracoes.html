@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container mt-3">
+    <h1 style="color: orange">Orações</h1>
+    <p class="text-muted">Clique em qualquer oração abaixo para visualizá-la</p>
+
+    <div class="row" id="prayers-container">
+        <!-- Sinal da Cruz -->
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-1">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Sinal da Cruz</h5>
+                    <p class="card-text text-truncate">Pelo Sinal da santa cruz, livrai-nos Deus Nosso Senhor dos nossos inimigos. Em nome do Pai, do Filho e do Espírito Santo, Amém.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Creio (Credo) -->
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-2">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Creio (Credo)</h5>
+                    <p class="card-text text-truncate">Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra, creio em Jesus Cristo, seu único filho, Nosso Senhor...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pai Nosso -->
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Pai Nosso</h5>
+                    <p class="card-text text-truncate">Pai Nosso que estais no céu, santificado seja o Vosso nome, vem a nós o Vosso reino, seja feita a Vossa vontade assim na terra como no céu...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ave Maria -->
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ave Maria</h5>
+                    <p class="card-text text-truncate">Ave Maria, cheia de graça, o Senhor é convosco, bendita sois Vós entre as mulheres, bendito é o fruto em Vosso ventre, Jesus...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glória -->
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-5">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Glória</h5>
+                    <p class="card-text text-truncate">Glória ao Pai, ao Filho e ao Espírito Santo. Assim como era no princípio, agora e sempre. Amém.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Oração da Vinda do Espírito Santo</h5>
+                    <p class="card-text text-truncate">Vinde espírito santo ...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-7">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Oração de São Bento</h5>
+                    <p class="card-text text-truncate">A cruz sagrada ...</p>
+                </div>
+            </div>
+        </div>
+
+         <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-8">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Glória</h5>
+                    <p class="card-text text-truncate">Glória a Deus nas alturas e paz na terra aos homens por Ele ...</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-9">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Salve Rainha</h5>
+                    <p class="card-text text-truncate">Salve Rainha, Mãe de Misericórdia ...</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-10">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Consagração à Nossa Senhora</h5>
+                    <p class="card-text text-truncate">Oh minha Senhora ...</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-11">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Anjo da Guarda (Santo Anjo)</h5>
+                    <p class="card-text text-truncate">Santo Anjo do Senhor ...</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3 prayer-card" data-target="prayer-12">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Pai nosso Pequinininho</h5>
+                    <p class="card-text text-truncate">Pai nosso Pequinininho sete anjos ...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Conteúdo das orações (inicialmente oculto) -->
+    <div id="prayers-content" class="mt-4 d-none">
+        <div class="prayer-content" id="prayer-1">
+            <h2>Sinal da Cruz</h2>
+            <hr>
+            <p>Pelo Sinal da santa cruz, livrai-nos Deus Nosso Senhor dos nossos inimigos.
+                Em nome do Pai, do Filho e do Espírito Santo, Amém.</p>
+        </div>
+
+        <div class="prayer-content" id="prayer-2">
+            <h2>Creio(Credo)</h2>
+            <hr>
+            <p>Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra, creio em Jesus Cristo, seu único filho,
+                Nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria,
+                padeceu sob Pôncio Pilatos, foi crucificado morto e sepultado, desceu à mansão dos mortos,
+                ressuscitou ao terceiro, dia subiu aos céus, está sentado à direita de Deus Pai, todo poderoso,
+                de onde a de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica,
+                na comunhão dos Santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.</p>
+        </div>
+
+        <div class="prayer-content" id="prayer-3">
+            <h2>Pai Nosso</h2>
+            <hr>
+            <p>Pai Nosso que estais no céu, santificado seja o Vosso nome, vem a nós o Vosso reino,
+                seja feita a Vossa vontade assim na terra como no céu. O pão nosso de cada dia nos daí hoje,
+                perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido,
+                não nos deixei cair em tentação, mas livrai-nos do mal.
+                Amém.</p>
+        </div>
+
+        <div class="prayer-content" id="prayer-4">
+            <h2>Ave Maria</h2>
+            <hr>
+            <p>Ave Maria, cheia de graça, o Senhor é convosco, bendita sois Vós entre as mulheres, bendito é o fruto em Vosso ventre,
+                Jesus.
+                Santa Maria Mãe de Deus, rogai por nós, os pecadores, agora e na hora da nossa morte. Amém.</p>
+        </div>
+
+        <div class="prayer-content" id="prayer-5">
+            <h2>Glória</h2>
+            <hr>
+            <p>Glória ao Pai, ao Filho e ao Espírito Santo. Assim como era no princípio, agora e sempre. Amém.</p>
+        </div>
+
+        <div class="prayer-content" id="prayer-6">
+            <h2>Oração da Vinda do Espírito Santo</h2><hr>
+            <p>Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.
+                Enviai o vosso Espírito e tudo será criado e renovareis a face da terra.</p>
+            <p>Oremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo,
+                fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos sempre da Sua consolação.
+                Por Cristo, Senhor nosso. Amém. </p>
+        </div>
+        <div class="prayer-content" id="prayer-7">
+            <h2>Oração de São Bento</h2><hr>
+            <p>"A Cruz Sagrada seja a minha luz,
+                Não seja o dragão o meu guia.
+                Retira-te, satanás!
+                Nunca me aconselhes coisas vãs.
+                É mau o que tu me ofereces,
+                Bebe tu mesmo do teu próprio veneno.
+                Em nome do Pai e do Filho e do Espírito Santo. Amém!"  </p>
+        </div>
+        <div class="prayer-content" id="prayer-8">
+            <h2>Glória</h2><hr>
+            <p>Glória a Deus nas alturas e paz na terra aos homens por Ele amados.
+                Senhor Deus, Rei dos céus, Deus Pai todo poderoso.
+                Nós Vos louvamos, nós Vos bendizemos, nós Vos adoramos, nós Vos glorificamos,
+                nós Vos damos graças por Vossa imensa glória.
+                Senhor Jesus Cristo, Filho unigênito, Senhor Deus, Cordeiro de Deus, Filho de Deus pai,
+                Vós que tirais os pecado do mundo, tende piedade de nós.
+                Vós que tirais o pecado do mundo, acolhei a nossa súplica.
+                Vós que estais à direita do Pai, tende piedade de nós. Só Vós sois Santo,
+                só Vós, o Senhor, Só Vós o Altíssimo, Jesus Cristo, com o Espírito Santo, na glória de Deus Pai. Amém  </p>
+        </div>
+        <div class="prayer-content" id="prayer-9">
+            <h2>Salve Rainha</h2><hr>
+            <p>Salve Rainha, Mãe de Misericórdia, vida e doçura esperança nossa salve!
+                A vós bradamos degredados filho de Eva. A vós suspiramos gemendo e chorando neste vale de lágrimas.
+                Eia pois advogada nossa, esses vossos olhos misericordiosos a nós volvei, e depois deste desterro, mostrai-nos Jesus,
+                bendito fruto do vosso ventre, ó clemente, ó piedosa ó doce e sempre Virgem Maria.
+                Rogai por nós Santa mãe de Deus, para que sejamos dignos da promessa de Cristo. Amém.  </p>
+        </div>
+        <div class="prayer-content" id="prayer-10">
+            <h2>Consagração à Nossa Senhora</h2><hr>
+            <p>Ó Minha Senhora. Ó Minha Mãe. Eu me ofereço inteiramente todo a Vós e em prova da minha devoção para convosco,
+                Eu Vos consagro neste dia Os meus olhos, os meus ouvidos, a minha boca, o meu coração,
+                E inteiramente todo o meu ser, porque assim sou vosso(a),
+                Ó incomparável Mãe, Guardai-me, defendei-me como coisa e propriedade vossa. Amém </p>
+        </div>
+        <div class="prayer-content" id="prayer-11">
+            <h2>Anjo da Guarda (Santo Anjo)</h2><hr>
+            <p>Santo Anjo do Senhor, meu zeloso guardador.
+                Se a ti me confiou a piedade Divina, Sempre me rege, me guarde, me governe, me ilumine. Amém </p>
+        </div>
+        <div class="prayer-content" id="prayer-12">
+            <h2>Pai Nosso Pequenininho</h2><hr>
+            <p>Pai nosso Pequinininho sete anjos me arrudeia, sete luz me ilumina para o cão não me atentar
+                nem de dia nem de noite nem no pino do meu dia. Amémm </p>
+        </div>
+        <button id="back-button" class="btn btn-primary mt-4">Voltar para a lista de orações</button>
+    </div>
+</div>
+
+<style>
+    .prayer-card {
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .prayer-card:hover {
+        transform: translateY(-5px);
+    }
+    .prayer-content {
+        display: none;
+    }
+    .prayer-content:first-child {
+        display: block;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const prayerCards = document.querySelectorAll('.prayer-card');
+        const prayersContainer = document.getElementById('prayers-container');
+        const prayersContent = document.getElementById('prayers-content');
+        const backButton = document.getElementById('back-button');
+        const prayerContents = document.querySelectorAll('.prayer-content');
+
+        prayerCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+
+                // Esconde a lista de orações
+                prayersContainer.classList.add('d-none');
+
+                // Mostra o conteúdo das orações
+                prayersContent.classList.remove('d-none');
+
+                // Esconde todos os conteúdos de oração
+                prayerContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+
+                // Mostra apenas a oração selecionada
+                document.getElementById(targetId).style.display = 'block';
+
+                // Rola para o topo do conteúdo
+                window.scrollTo({ top: prayersContent.offsetTop - 20, behavior: 'smooth' });
+            });
+        });
+
+        backButton.addEventListener('click', function() {
+            // Esconde o conteúdo das orações
+            prayersContent.classList.add('d-none');
+
+            // Mostra a lista de orações
+            prayersContainer.classList.remove('d-none');
+
+            // Rola para o topo da lista
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+{% endblock %}
